@@ -1,8 +1,9 @@
 import { Link } from 'react-router'
-import { site } from '../content.js'
+import { useContent } from '../content-context.jsx'
 import { app } from '../firebase.js'
 
 export default function Intro() {
+  const { site } = useContent()
   return (
     <section className="intro">
       <h1>{site.name}</h1>

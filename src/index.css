@@ -179,3 +179,31 @@ textarea {
 fieldset .button {
   justify-self: start;
 }
+
+fieldset.card {
+  padding: 1rem;
+  border: 1px solid var(--line);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+}
+
+details.card {
+  margin-bottom: 1rem;
+}
+
+summary {
+  cursor: pointer;
+}
+
+details[open] summary {
+  margin-bottom: 1rem;
+}

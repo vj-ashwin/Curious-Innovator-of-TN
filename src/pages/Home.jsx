@@ -1,8 +1,9 @@
 import { Link } from 'react-router'
 import SocialLinks from '../components/SocialLinks.jsx'
-import { site } from '../content.js'
+import { useContent } from '../content-context.jsx'
 
 export default function Home() {
+  const { site } = useContent()
   return (
     <>
       <h1>Home</h1>

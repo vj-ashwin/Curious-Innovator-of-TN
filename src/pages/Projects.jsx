@@ -1,6 +1,7 @@
-import { projects } from '../content.js'
+import { useContent } from '../content-context.jsx'
 
 export default function Projects() {
+  const { projects } = useContent()
   return (
     <>
       <h1>Projects</h1>

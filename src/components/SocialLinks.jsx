@@ -1,6 +1,7 @@
-import { site } from '../content.js'
+import { useContent } from '../content-context.jsx'
 
 export default function SocialLinks() {
+  const { site } = useContent()
   return (
     <ul className="links">
       {site.links.map((link) => (

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { site } from '../content.js'
+import { useContent } from '../content-context.jsx'
 
 const titles = {
   '/home': 'Home',
@@ -8,16 +8,20 @@ const titles = {
   '/downloads': 'Downloads',
   '/about': 'About us',
   '/contact': 'Contact us',
+  '/admin': 'Admin',
+  '/admin/content': 'Content',
+  '/admin/access': 'Access',
 }
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const { site } = useContent()
 
   useEffect(() => {
     const title = titles[pathname.replace(/\/$/, '')]
     document.title = title ? `${title} | ${site.name}` : site.name
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, site.name])
 
   return (
     <>

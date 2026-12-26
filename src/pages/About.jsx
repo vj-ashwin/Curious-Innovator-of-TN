@@ -1,6 +1,8 @@
-import { photos, site } from '../content.js'
+import { useContent } from '../content-context.jsx'
+import { photos } from '../content.js'
 
 export default function About() {
+  const { site } = useContent()
   return (
     <>
       <h1>About us</h1>
