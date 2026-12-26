@@ -54,6 +54,8 @@ The owner can, on `/admin/access`:
 
 Private data is one shared space: anyone with `private` can view, add, edit and delete it.
 
+**Managing projects and photos:** from the website, without changing code, the owner (and anyone with `content`) can create, edit and delete projects, and add or remove photos on projects and the About page. Text and projects arrive in phase 3; photo uploads arrive in phase 4.
+
 Any Google account can complete the Google sign-in screen, but an email that is not on the list gets no access.
 
 ## 4. Pages
