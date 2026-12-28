@@ -11,6 +11,7 @@ const titles = {
   '/admin': 'Admin',
   '/admin/content': 'Content',
   '/admin/apps': 'Apps',
+  '/admin/inbox': 'Inbox',
   '/admin/access': 'Access',
 }
 

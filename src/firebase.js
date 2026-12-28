@@ -1,4 +1,5 @@
 import { initializeApp } from 'firebase/app'
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check'
 import { getAuth } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
 
@@ -10,5 +11,16 @@ const config = {
 }
 
 export const app = Object.values(config).every(Boolean) ? initializeApp(config) : null
+
+const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY
+if (app && siteKey) {
+  // On a development server this logs a token to register in the Firebase console.
+  if (import.meta.env.DEV) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(siteKey),
+    isTokenAutoRefreshEnabled: true,
+  })
+}
+
 export const auth = app && getAuth(app)
 export const db = app && getFirestore(app)

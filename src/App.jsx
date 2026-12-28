@@ -7,6 +7,7 @@ import Access from './pages/admin/Access.jsx'
 import AdminLayout from './pages/admin/AdminLayout.jsx'
 import Apps from './pages/admin/Apps.jsx'
 import Content from './pages/admin/Content.jsx'
+import Inbox from './pages/admin/Inbox.jsx'
 import Today from './pages/admin/Today.jsx'
 import Contact from './pages/Contact.jsx'
 import Downloads from './pages/Downloads.jsx'
@@ -32,6 +33,7 @@ export default function App() {
                 <Route index element={<Today />} />
                 <Route path="content" element={<Content />} />
                 <Route path="apps" element={<Apps />} />
+                <Route path="inbox" element={<Inbox />} />
                 <Route path="access" element={<Access />} />
               </Route>
               <Route path="*" element={<NotFound />} />

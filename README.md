@@ -41,6 +41,19 @@ Then open `/admin`, sign in as the owner, select **Content > Start editing**, an
 
 Only public repositories work, because visitors have to be able to download the file.
 
+## Comment spam protection (App Check)
+
+Stay on the Spark plan. If any step asks for a payment card, stop.
+
+1. In the [Google Cloud console](https://console.cloud.google.com/security/recaptcha), with the Firebase project selected, enable the reCAPTCHA Enterprise API and create a **Website** key. Add the domains `localhost` and your `vercel.app` address. Do not use checkbox challenges.
+2. In the Firebase console under **App Check > Apps**, register the web app with **reCAPTCHA Enterprise** and that key. Set the token time to live to 1 day to save quota.
+3. Set `VITE_RECAPTCHA_SITE_KEY` in `.env.local` and in Vercel, then restart or redeploy.
+4. On a development server, copy the debug token from the browser console into **App Check > Apps > Manage debug tokens**. Never commit it.
+5. Publish `firestore.rules`.
+6. Once the live site and your laptop show as verified under **App Check > APIs > Cloud Firestore**, select **Enforce**.
+
+Until step 6, anyone can post comments with a script. Enforcement covers every database request, so if the 10,000 free checks a month run out, the public pages show only the built-in text until the next month.
+
 ## Deploy to Vercel
 
 Run these in this folder:

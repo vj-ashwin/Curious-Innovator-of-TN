@@ -25,7 +25,16 @@ service cloud.firestore {
       allow delete: if can('content');
     }
     match /comments/{id} {
-      // Visitors can create comments from phase 5, once App Check is in place.
+      // Spam protection comes from enforcing App Check for Firestore in the console.
+      allow create: if request.resource.data.keys().hasOnly(['name','message','createdAt','status'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.status == 'new';
       allow read, update, delete: if can('inbox');
     }
     match /private/{document=**} {

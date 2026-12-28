@@ -45,6 +45,7 @@ export default function AdminLayout() {
             <NavLink to="/admin" end>Today</NavLink>
             {can('content') && <NavLink to="/admin/content">Content</NavLink>}
             {can('apps') && <NavLink to="/admin/apps">Apps</NavLink>}
+            {can('inbox') && <NavLink to="/admin/inbox">Inbox</NavLink>}
             {isOwner && <NavLink to="/admin/access">Access</NavLink>}
           </nav>
           <Outlet />
