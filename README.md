@@ -61,6 +61,11 @@ These are under **Admin** for anyone with the private permission. No extra setup
 - They keep working offline and sync when the device reconnects. **Sign out** removes the offline copy from that device, so sign out on shared computers.
 - To install the site, open the live address on your phone and choose **Add to Home screen** (or **Install app**). This needs the deployed site; `npm run dev` does not run the service worker.
 - Codes are locked with a master password of at least 12 characters. It cannot be recovered.
+- **Add to Google Calendar** on an event copies it once, and Google Calendar handles the reminder. Later edits or deletions are not copied.
+
+## Home page feeds
+
+Latest GitHub repositories and YouTube uploads appear on Home without any API key. Change or clear the GitHub username and YouTube channel ID under **Admin > Content**.
 
 ## Deploy to Vercel
 

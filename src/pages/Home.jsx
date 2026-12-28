@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { GitHubFeed, YouTubeFeed } from '../components/Feeds.jsx'
 import SocialLinks from '../components/SocialLinks.jsx'
 import { useContent } from '../content-context.jsx'
 
@@ -18,6 +19,8 @@ export default function Home() {
           <p>Android and Windows apps.</p>
         </Link>
       </div>
+      <GitHubFeed user={site.githubUser} />
+      <YouTubeFeed channel={site.youtubeChannel} />
       <SocialLinks />
     </>
   )

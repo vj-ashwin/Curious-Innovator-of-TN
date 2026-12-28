@@ -9,6 +9,9 @@ export const site = {
     'Beyond the lab, I completed a 16-day industrial training internship at Mettur Thermal Power Station-II (1×600 MW, TNPGCL), where I gained exposure across Technical Services, Electrical Maintenance, Control & Instrumentation, Boiler Maintenance, and Coal & Ash Handling Plants. I have also completed workshops on Launch Vehicles and CubeSat systems at IIST Trivandrum and competed in events including the Smart India Hackathon (SIH), NASA International Space Apps Challenge, and Comenzar.',
     'Whether I am tuning an ESP32 rover controller, modeling a battery pack in MATLAB/Simulink, or deploying a Next.js and Firebase web app, my focus is simple: build reliable, practical engineering solutions from first principles.',
   ],
+  // Feeds on the Home page. An empty value hides that feed.
+  githubUser: 'vj-ashwin',
+  youtubeChannel: 'UCjUb2LTN4XrBfjRFd4WNGIg',
   links: [
     { label: 'GitHub', url: 'https://github.com/vj-ashwin/' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ashwin-v-j-66b2a7329' },
@@ -47,7 +50,10 @@ export const projects = [
     title: 'This website',
     description: 'My personal portfolio and dashboard.',
     tags: ['React', 'Vite', 'Firebase'],
-    links: [
+    // Feeds on the Home page. An empty value hides that feed.
+  githubUser: 'vj-ashwin',
+  youtubeChannel: 'UCjUb2LTN4XrBfjRFd4WNGIg',
+  links: [
       { label: 'Live site', url: 'https://curious-innovator-of-tn.vercel.app/' },
       { label: 'Source', url: 'https://github.com/vj-ashwin/Curious-Innovator-of-TN' },
     ],

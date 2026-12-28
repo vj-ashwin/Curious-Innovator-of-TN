@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { byTime, dateKey, SyncStatus, useShared } from '../../shared.jsx'
+import { googleCalendarUrl } from './google-calendar.js'
 
 function EventForm({ event: saved, date, onSave, onCancel }) {
   function submit(event) {
@@ -49,6 +50,7 @@ export function EventList({ events, list }) {
         <>
           <strong>{event.time && `${event.time} · `}{event.title}</strong>
           {event.details && <p className="message">{event.details}</p>}
+          <a href={googleCalendarUrl(event)} target="_blank" rel="noreferrer">Add to Google Calendar</a>
           <div className="actions">
             <button type="button" onClick={() => setEditing(event.id)}>Edit</button>
             <button type="button" onClick={() => window.confirm(`Delete "${event.title}"?`) && events.remove(event.id)}>

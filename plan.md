@@ -153,7 +153,7 @@ Admins need the master password, as well as `private` permission, to read the co
 - [ ] **4A. Photo editing:** captions, rotate, replace, reorder.
 - [ ] **5. Comments:** form, App Check for spam, inbox.
 - [ ] **6. Personal tools:** notes, codes, to-dos, calendar, offline sync, installable PWA.
-- [ ] **7. Extras:** reminders, Google Calendar sync, YouTube and GitHub feeds.
+- [ ] **7. Extras:** "Add to Google Calendar" button on events (Google Calendar then sends the reminders), latest GitHub repositories and YouTube uploads on Home, both editable by admins. No API keys or sign-in scopes; full two-way calendar sync was not chosen.
 
 ## 10. Done when
 - A signed-out visitor can browse, download and comment, but cannot read the inbox or private data.

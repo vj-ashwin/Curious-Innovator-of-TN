@@ -43,6 +43,8 @@ function SiteForm() {
         summary: data.get('summary').trim(),
         about: data.get('about').split(/\n\s*\n/).map((text) => text.trim()).filter(Boolean),
         links: textToLinks(data.get('links')),
+        githubUser: data.get('githubUser').trim(),
+        youtubeChannel: data.get('youtubeChannel').trim(),
       }, { merge: true })
       await reload()
     })
@@ -61,6 +63,14 @@ function SiteForm() {
         <label>
           Social links (Label | address, one per line)
           <textarea name="links" rows={7} defaultValue={linksToText(site.links)} />
+        </label>
+        <label>
+          GitHub username for latest repositories (leave empty to hide)
+          <input name="githubUser" defaultValue={site.githubUser} pattern="\s*[A-Za-z0-9\-]{0,39}\s*" />
+        </label>
+        <label>
+          YouTube channel ID, starting with UC (leave empty to hide)
+          <input name="youtubeChannel" defaultValue={site.youtubeChannel} pattern="\s*(UC[A-Za-z0-9_\-]{22})?\s*" />
         </label>
         <button type="submit" className="button">Save page text</button>
       </fieldset>
