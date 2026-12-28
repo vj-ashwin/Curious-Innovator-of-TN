@@ -1,6 +1,7 @@
-import { apps } from '../content.js'
+import { useContent } from '../content-context.jsx'
 
 export default function Downloads() {
+  const { apps } = useContent()
   return (
     <>
       <h1>Downloads</h1>
@@ -10,7 +11,7 @@ export default function Downloads() {
           <article key={app.id} className="card">
             <h2>{app.name}</h2>
             <p className="muted">{app.platform} · Version {app.version} · {app.size}</p>
-            <p className="checksum">SHA-256: {app.checksum}</p>
+            {app.checksum && <p className="checksum">SHA-256: {app.checksum}</p>}
             <a href={app.url} className="button">Download</a>
           </article>
         ))}

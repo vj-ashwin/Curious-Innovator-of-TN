@@ -5,6 +5,7 @@ import { ContentProvider } from './content-context.jsx'
 import About from './pages/About.jsx'
 import Access from './pages/admin/Access.jsx'
 import AdminLayout from './pages/admin/AdminLayout.jsx'
+import Apps from './pages/admin/Apps.jsx'
 import Content from './pages/admin/Content.jsx'
 import Today from './pages/admin/Today.jsx'
 import Contact from './pages/Contact.jsx'
@@ -30,6 +31,7 @@ export default function App() {
               <Route path="admin" element={<AdminLayout />}>
                 <Route index element={<Today />} />
                 <Route path="content" element={<Content />} />
+                <Route path="apps" element={<Apps />} />
                 <Route path="access" element={<Access />} />
               </Route>
               <Route path="*" element={<NotFound />} />

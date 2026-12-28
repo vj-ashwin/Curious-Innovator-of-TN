@@ -113,16 +113,17 @@ main {
   scroll-snap-type: x mandatory;
 }
 
-.shots a {
-  flex: 0 0 100%;
-  scroll-snap-align: start;
-}
-
 .shots img {
-  width: 100%;
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: top;
+}
+
+figure {
+  margin: 0;
 }
 
 .links {

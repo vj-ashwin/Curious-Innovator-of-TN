@@ -19,10 +19,7 @@ export const site = {
   ],
 }
 
-// { src, alt }, with image files placed in the public/ folder
-export const photos = []
-
-// { id, title, description, tags: [], links: [{ label, url }], photos: [{ src, alt }] }
+// { id, title, description, tags: [], links: [{ label, url }] }
 export const projects = [
   {
     id: 'present-ppt',
@@ -30,7 +27,6 @@ export const projects = [
     description: 'Full-stack AI presentation generator and in-browser slide editor with academic themes, Mermaid diagrams, and PPTX export.',
     tags: ['Next.js', 'TypeScript', 'Firebase', 'Supabase Storage', 'Gemini API'],
     links: [{ label: 'Live demo', url: 'https://present-ppt.vercel.app/' }],
-    photos: [],
   },
   {
     id: 'good-treasurer',
@@ -38,7 +34,6 @@ export const projects = [
     description: 'Trip expense tracker: record who paid, split costs between people, and view reports.',
     tags: [],
     links: [{ label: 'Live demo', url: 'https://the-good-treasurer.netlify.app/signin' }],
-    photos: [],
   },
   {
     id: 'article-hub',
@@ -46,7 +41,6 @@ export const projects = [
     description: 'An engineering knowledge network for publishing and searching articles, with likes and comments.',
     tags: [],
     links: [{ label: 'Live demo', url: 'https://ashwinvj7isro.pythonanywhere.com/' }],
-    photos: [],
   },
   {
     id: 'this-website',
@@ -57,7 +51,6 @@ export const projects = [
       { label: 'Live site', url: 'https://curious-innovator-of-tn.vercel.app/' },
       { label: 'Source', url: 'https://github.com/vj-ashwin/Curious-Innovator-of-TN' },
     ],
-    photos: [],
   },
 ]
 

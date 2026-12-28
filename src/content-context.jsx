@@ -1,22 +1,39 @@
 import { collection, doc, getDoc, getDocFromServer, getDocs, writeBatch } from 'firebase/firestore'
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import { projects as starterProjects, site as starterSite } from './content.js'
+import { apps as starterApps, projects as starterProjects, site as starterSite } from './content.js'
 import { db } from './firebase.js'
 
 const ContentContext = createContext(null)
-const starter = { site: starterSite, projects: starterProjects, published: false }
+const starter = {
+  site: starterSite,
+  projects: starterProjects,
+  apps: starterApps,
+  published: false,
+}
+
+async function loadApps() {
+  try {
+    const result = await getDocs(collection(db, 'apps'))
+    return result.docs.map((item) => ({ ...item.data(), id: item.id })).sort((a, b) => b.createdAt - a.createdAt)
+  } catch (error) {
+    console.warn('Could not load apps', error)
+    return starterApps
+  }
+}
 
 // Until site/main exists, the site shows the starting text in content.js.
 async function load() {
-  const [siteDoc, projectDocs] = await Promise.all([
+  const [siteDoc, projectDocs, apps] = await Promise.all([
     getDoc(doc(db, 'site', 'main')),
     getDocs(collection(db, 'projects')),
+    loadApps(),
   ])
-  if (!siteDoc.exists()) return starter
+  if (!siteDoc.exists()) return { ...starter, apps }
   const projects = projectDocs.docs
-    .map((item) => ({ tags: [], links: [], photos: [], ...item.data(), id: item.id }))
+    .map((item) => ({ tags: [], links: [], ...item.data(), id: item.id }))
     .sort((a, b) => a.order - b.order)
-  return { site: { ...starterSite, ...siteDoc.data() }, projects, published: true }
+  const site = { ...starter.site, ...siteDoc.data() }
+  return { site, projects, apps, published: true }
 }
 
 export async function publishStarterContent() {

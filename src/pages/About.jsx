@@ -1,8 +1,10 @@
+import Gallery from '../components/Gallery.jsx'
 import { useContent } from '../content-context.jsx'
-import { photos } from '../content.js'
+import { usePhotos } from '../photos.js'
 
 export default function About() {
   const { site } = useContent()
+  const photos = usePhotos('about')
   return (
     <>
       <h1>About us</h1>
@@ -12,9 +14,7 @@ export default function About() {
       <h2>Photos</h2>
       {photos.length === 0 && <p className="muted">No photos added yet.</p>}
       <div className="grid">
-        {photos.map((photo) => (
-          <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" />
-        ))}
+        <Gallery photos={photos} />
       </div>
     </>
   )

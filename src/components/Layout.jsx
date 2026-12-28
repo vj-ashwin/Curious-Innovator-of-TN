@@ -10,6 +10,7 @@ const titles = {
   '/contact': 'Contact us',
   '/admin': 'Admin',
   '/admin/content': 'Content',
+  '/admin/apps': 'Apps',
   '/admin/access': 'Access',
 }
 

@@ -30,6 +30,17 @@ In the [Firebase console](https://console.firebase.google.com):
 
 Then open `/admin`, sign in as the owner, select **Content > Start editing**, and add the other admins under **Access**.
 
+## Photos and app files
+
+**Photos:** add them under **Admin > Content**. They are shrunk in the browser and saved in Firestore, so there is nothing extra to set up. Publish `firestore.rules` again (step 4 above) after it changes.
+
+**Apps:**
+1. On GitHub, open the repository's **Releases > Draft a new release**, attach the `.apk` or `.exe` (under 2 GiB) and publish it.
+2. Right-click the file name on the release page and copy the link.
+3. Paste it under **Admin > Apps**.
+
+Only public repositories work, because visitors have to be able to download the file.
+
 ## Deploy to Vercel
 
 Run these in this folder:
@@ -39,7 +50,7 @@ npx vercel login
 npx vercel
 ```
 
-Accept the defaults (Vite is detected). Then add the four `VITE_FIREBASE_*` values in the Vercel dashboard under **Settings > Environment Variables**, and publish:
+Accept the defaults (Vite is detected). Then add the `VITE_*` values from `.env.local` in the Vercel dashboard under **Settings > Environment Variables**, and publish:
 
 ```
 npx vercel --prod

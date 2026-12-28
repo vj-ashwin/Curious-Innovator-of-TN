@@ -5,7 +5,7 @@ import { auth, db } from './firebase.js'
 
 export const permissions = [
   ['content', 'Edit public pages'],
-  ['apps', 'Upload apps and photos'],
+  ['apps', 'Publish apps'],
   ['inbox', 'Comment inbox'],
   ['private', 'Private notes, codes, to-dos, calendar'],
 ]

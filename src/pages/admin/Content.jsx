@@ -3,7 +3,9 @@ import { useState } from 'react'
 import { useAuth } from '../../auth.jsx'
 import { publishStarterContent, useContent } from '../../content-context.jsx'
 import { db } from '../../firebase.js'
+import { deletePhotos } from '../../photos.js'
 import { linksToText, textToLinks } from './links.js'
+import Photos from './Photos.jsx'
 
 function useSave() {
   const [status, setStatus] = useState('')
@@ -41,7 +43,7 @@ function SiteForm() {
         summary: data.get('summary').trim(),
         about: data.get('about').split(/\n\s*\n/).map((text) => text.trim()).filter(Boolean),
         links: textToLinks(data.get('links')),
-      })
+      }, { merge: true })
       await reload()
     })
   }
@@ -83,9 +85,8 @@ function ProjectForm({ project }) {
         description: data.get('description').trim(),
         tags: data.get('tags').split(',').map((tag) => tag.trim()).filter(Boolean),
         links: textToLinks(data.get('links')),
-        photos: project?.photos ?? [],
         order: Number(data.get('order')),
-      })
+      }, { merge: true })
       await reload()
     })
     if (saved && !project) {
@@ -97,6 +98,8 @@ function ProjectForm({ project }) {
   function remove() {
     if (!window.confirm(`Delete "${project.title}"?`)) return
     save(async () => {
+      // Photos go first: if that fails, the project stays and can be deleted again.
+      await deletePhotos(project.id)
       await deleteDoc(doc(db, 'projects', project.id))
       await reload()
     })
@@ -161,11 +164,14 @@ export default function Content() {
       <h1>Content</h1>
       <h2>Page text</h2>
       <SiteForm />
+      <h2>About us photos</h2>
+      <Photos on="about" />
       <h2>Projects</h2>
       {projects.map((project) => (
         <details key={project.id} className="card">
           <summary>{project.title}</summary>
           <ProjectForm project={project} />
+          <Photos on={project.id} />
         </details>
       ))}
       <details className="card">
