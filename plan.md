@@ -54,6 +54,10 @@ Private data is one shared space: anyone with `private` can view, add, edit and 
 
 **Managing projects and photos:** from the website, without changing code, the owner (and anyone with `content`) can create, edit and delete projects, and add or remove photos on projects and the About page. Text and projects arrive in phase 3; photos arrive in phase 4.
 
+**Photo editing (4A):** admins can change a photo's caption, rotate it, replace it and change its order.
+
+**Standing rule for every phase:** whatever a phase adds to the public site, admins must be able to add and edit it from the website.
+
 Any Google account can complete the Google sign-in screen, but an email that is not on the list gets no access.
 
 ## 4. Pages
@@ -107,8 +111,10 @@ service cloud.firestore {
     match /comments/{id} {
       allow create: if request.resource.data.keys().hasOnly(['name','message','createdAt','status'])
         && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 60
         && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
         && request.resource.data.message.size() <= 1000
         && request.resource.data.createdAt == request.time
         && request.resource.data.status == 'new';
@@ -144,6 +150,7 @@ Admins need the master password, as well as `private` permission, to read the co
 - [ ] **2. Public site:** all public pages, mobile layout.
 - [ ] **3. Login and editor:** Google sign-in, security rules, access manager, starting admins, content editing.
 - [ ] **4. Files:** photos in Firestore, app links from GitHub Releases, downloads page.
+- [ ] **4A. Photo editing:** captions, rotate, replace, reorder.
 - [ ] **5. Comments:** form, App Check for spam, inbox.
 - [ ] **6. Personal tools:** notes, codes, to-dos, calendar, offline sync, installable PWA.
 - [ ] **7. Extras:** reminders, Google Calendar sync, YouTube and GitHub feeds.

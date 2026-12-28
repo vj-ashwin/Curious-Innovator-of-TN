@@ -113,10 +113,14 @@ main {
   scroll-snap-type: x mandatory;
 }
 
-.shots img {
+.shots figure {
   flex: 0 0 100%;
   min-width: 0;
   scroll-snap-align: start;
+}
+
+.shots img {
+  width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: top;
@@ -192,8 +196,18 @@ fieldset.card {
   gap: 0.5rem;
 }
 
+.trap {
+  position: absolute;
+  left: -10000px;
+}
+
+.message {
+  white-space: pre-wrap;
+}
+
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 

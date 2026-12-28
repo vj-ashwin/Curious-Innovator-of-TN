@@ -1,4 +1,4 @@
-import { addDoc, collection, deleteDoc, doc, getDocs, query, where, writeBatch } from 'firebase/firestore'
+import { addDoc, collection, deleteDoc, doc, getDocs, query, updateDoc, where, writeBatch } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { db } from './firebase.js'
 
@@ -46,36 +46,64 @@ export function usePhotos(on, version = 0) {
   return photos
 }
 
-async function shrink(file) {
-  const image = await createImageBitmap(file).catch(() => {
-    throw new Error(`${file.name} is not an image this browser can read.`)
+async function shrink(blob, { name = 'The photo', rotate = false } = {}) {
+  const image = await createImageBitmap(blob).catch(() => {
+    throw new Error(`${name} is not an image this browser can read.`)
   })
+  const width = rotate ? image.height : image.width
+  const height = rotate ? image.width : image.height
 
   for (let side = 1280; side >= 320; side = Math.round(side * 0.75)) {
-    const scale = Math.min(1, side / Math.max(image.width, image.height))
+    const scale = Math.min(1, side / Math.max(width, height))
     const canvas = document.createElement('canvas')
-    canvas.width = Math.round(image.width * scale)
-    canvas.height = Math.round(image.height * scale)
+    canvas.width = Math.round(width * scale)
+    canvas.height = Math.round(height * scale)
     const context = canvas.getContext('2d')
     // JPEG has no transparency, so clear areas would otherwise turn black.
     context.fillStyle = 'white'
     context.fillRect(0, 0, canvas.width, canvas.height)
-    context.drawImage(image, 0, 0, canvas.width, canvas.height)
+    if (rotate) {
+      context.translate(canvas.width, 0)
+      context.rotate(Math.PI / 2)
+    }
+    context.drawImage(image, 0, 0, image.width * scale, image.height * scale)
     const data = canvas.toDataURL('image/jpeg', 0.82)
     if (data.length < MAX_LENGTH) return data
   }
-  throw new Error(`${file.name} could not be made small enough.`)
+  throw new Error(`${name} could not be made small enough.`)
 }
 
+const defaultAlt = (file) => file.name.replace(/\.[^.]+$/, '')
+
 export async function addPhoto(on, file) {
-  const data = await shrink(file)
-  await addDoc(collection(db, 'photos'), {
-    on,
-    data,
-    alt: file.name.replace(/\.[^.]+$/, ''),
-    createdAt: Date.now(),
-  })
+  const data = await shrink(file, { name: file.name })
+  await addDoc(collection(db, 'photos'), { on, data, alt: defaultAlt(file), createdAt: Date.now() })
   loaded.delete(on)
+}
+
+async function change(photo, changes) {
+  await updateDoc(doc(db, 'photos', photo.id), changes)
+  loaded.delete(photo.on)
+}
+
+export const setCaption = (photo, caption) => change(photo, { caption })
+
+export async function replacePhoto(photo, file) {
+  await change(photo, { data: await shrink(file, { name: file.name }), alt: defaultAlt(file) })
+}
+
+export async function rotatePhoto(photo) {
+  const blob = await (await fetch(photo.data)).blob()
+  await change(photo, { data: await shrink(blob, { rotate: true }) })
+}
+
+// Photos are shown in createdAt order, so swapping the two values swaps their places.
+export async function swapPhotos(first, second) {
+  const batch = writeBatch(db)
+  batch.update(doc(db, 'photos', first.id), { createdAt: second.createdAt })
+  batch.update(doc(db, 'photos', second.id), { createdAt: first.createdAt })
+  await batch.commit()
+  loaded.delete(first.on)
 }
 
 export async function removePhoto(photo) {

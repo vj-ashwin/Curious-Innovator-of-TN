@@ -1,4 +1,8 @@
-// Browsers refuse to open data: links in a new tab, so the images are not wrapped in links.
 export default function Gallery({ photos }) {
-  return photos.map((photo) => <img key={photo.id} src={photo.data} alt={photo.alt} loading="lazy" />)
+  return photos.map((photo) => (
+    <figure key={photo.id}>
+      <img src={photo.data} alt={photo.caption || photo.alt} loading="lazy" />
+      {photo.caption && <figcaption className="muted">{photo.caption}</figcaption>}
+    </figure>
+  ))
 }
