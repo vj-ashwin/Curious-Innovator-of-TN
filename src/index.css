@@ -51,7 +51,8 @@ main {
 
 nav {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  column-gap: 1rem;
 }
 
 nav a {
@@ -221,4 +222,47 @@ summary {
 
 details[open] summary {
   margin-bottom: 1rem;
+}
+
+.stack {
+  margin-bottom: 1rem;
+}
+
+.done {
+  text-decoration: line-through;
+}
+
+.month {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.month button {
+  min-width: 3rem;
+  min-height: 2.75rem;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.days button {
+  min-height: 2.75rem;
+  padding: 0;
+  font: inherit;
+}
+
+.days .marked {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.days [aria-pressed='true'] {
+  background: var(--accent);
+  color: Canvas;
 }

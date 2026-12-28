@@ -1,5 +1,9 @@
 \# AGENTS.md
 
+\## Rule for this website (Curious Innovator of TN)
+
+Keep in mind that I will be able to make changes in the website as an admin, like I can add photos and edit photos. Every phase must let admins add and edit them, and any other public content, from the website itself.
+
 
 
 Instructions for AI coding agents working on \*\*TripSync\*\* in the repository

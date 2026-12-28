@@ -46,6 +46,14 @@ export default function AdminLayout() {
             {can('content') && <NavLink to="/admin/content">Content</NavLink>}
             {can('apps') && <NavLink to="/admin/apps">Apps</NavLink>}
             {can('inbox') && <NavLink to="/admin/inbox">Inbox</NavLink>}
+            {can('private') && (
+              <>
+                <NavLink to="/admin/notes">Notes</NavLink>
+                <NavLink to="/admin/codes">Codes</NavLink>
+                <NavLink to="/admin/todos">To-dos</NavLink>
+                <NavLink to="/admin/calendar">Calendar</NavLink>
+              </>
+            )}
             {isOwner && <NavLink to="/admin/access">Access</NavLink>}
           </nav>
           <Outlet />

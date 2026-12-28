@@ -12,6 +12,10 @@ const titles = {
   '/admin/content': 'Content',
   '/admin/apps': 'Apps',
   '/admin/inbox': 'Inbox',
+  '/admin/notes': 'Notes',
+  '/admin/codes': 'Codes',
+  '/admin/todos': 'To-dos',
+  '/admin/calendar': 'Calendar',
   '/admin/access': 'Access',
 }
 

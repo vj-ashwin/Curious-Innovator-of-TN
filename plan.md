@@ -63,7 +63,7 @@ Any Google account can complete the Google sign-in screen, but an email that is 
 ## 4. Pages
 **Public:** `/` intro, `/home`, `/projects`, `/downloads`, `/about`, `/contact` (with comment box). Bottom nav: About us, Contact us.
 
-**Private:** `/admin` (Today), `/admin/content`, `/admin/apps`, `/admin/inbox`, `/admin/notes`, `/admin/todos`, `/admin/calendar`, `/admin/access` (owner only). Each admin sees only the pages they have permission for.
+**Private:** `/admin` (Today), `/admin/content`, `/admin/apps`, `/admin/inbox`, `/admin/notes`, `/admin/codes`, `/admin/todos`, `/admin/calendar`, `/admin/access` (owner only). Each admin sees only the pages they have permission for.
 
 ## 5. Data model (Firestore)
 

@@ -1,5 +1,10 @@
-import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth'
-import { collection, doc, getDoc, getDocs } from 'firebase/firestore'
+import {
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut as firebaseSignOut,
+} from 'firebase/auth'
+import { clearIndexedDbPersistence, doc, getDocFromServer, getDocsFromServer, collection, terminate } from 'firebase/firestore'
 import { createContext, useContext, useEffect, useState } from 'react'
 import { auth, db } from './firebase.js'
 
@@ -11,18 +16,51 @@ export const permissions = [
 ]
 
 const AuthContext = createContext(null)
+const storageKey = (user) => `access:${user.uid}`
 
-async function loadAccess(user) {
+async function fetchAccess(user) {
   // Only the owner is allowed to list every user, so no owner address is needed here.
   try {
-    await getDocs(collection(db, 'users'))
-    return { isOwner: true, can: () => true }
+    await getDocsFromServer(collection(db, 'users'))
+    return { isOwner: true }
   } catch (error) {
     if (error.code !== 'permission-denied') throw error
   }
-  const own = await getDoc(doc(db, 'users', user.email.toLowerCase()))
+  const own = await getDocFromServer(doc(db, 'users', user.email.toLowerCase()))
   const data = own.data() ?? {}
-  return { isOwner: false, can: (name) => data[name] === true }
+  return { isOwner: false, granted: permissions.map(([name]) => name).filter((name) => data[name] === true) }
+}
+
+// The last answer is kept so the private pages open offline.
+// The Firestore rules still check every request that reaches the server.
+async function loadAccess(user) {
+  let access
+  try {
+    access = await fetchAccess(user)
+    localStorage.setItem(storageKey(user), JSON.stringify(access))
+  } catch (error) {
+    access = error.code === 'unavailable' && JSON.parse(localStorage.getItem(storageKey(user)))
+    if (!access) throw error
+  }
+  return {
+    isOwner: access.isOwner,
+    can: (name) => access.isOwner || access.granted.includes(name),
+  }
+}
+
+// Signing out also removes the offline copy of private data from this device.
+async function signOut() {
+  if (!navigator.onLine && !window.confirm('You are offline. Changes that have not synced will be lost. Sign out?')) return
+  if (auth.currentUser) localStorage.removeItem(storageKey(auth.currentUser))
+  await firebaseSignOut(auth)
+  try {
+    await terminate(db)
+    await clearIndexedDbPersistence(db)
+  } catch (error) {
+    console.warn('Could not clear the offline copy', error)
+    window.alert('Close the other tabs of this site, then sign in and out again to clear the offline copy.')
+  }
+  window.location.reload()
 }
 
 export function AuthProvider({ children }) {
@@ -50,7 +88,7 @@ export function AuthProvider({ children }) {
       value={{
         ...state,
         signIn: () => signInWithPopup(auth, new GoogleAuthProvider()),
-        signOut: () => signOut(auth),
+        signOut,
       }}
     >
       {children}

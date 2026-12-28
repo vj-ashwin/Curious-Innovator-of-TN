@@ -54,6 +54,14 @@ Stay on the Spark plan. If any step asks for a payment card, stop.
 
 Until step 6, anyone can post comments with a script. Enforcement covers every database request, so if the 10,000 free checks a month run out, the public pages show only the built-in text until the next month.
 
+## Notes, to-dos, calendar and codes
+
+These are under **Admin** for anyone with the private permission. No extra setup is needed: the rules already cover them.
+
+- They keep working offline and sync when the device reconnects. **Sign out** removes the offline copy from that device, so sign out on shared computers.
+- To install the site, open the live address on your phone and choose **Add to Home screen** (or **Install app**). This needs the deployed site; `npm run dev` does not run the service worker.
+- Codes are locked with a master password of at least 12 characters. It cannot be recovered.
+
 ## Deploy to Vercel
 
 Run these in this folder:
