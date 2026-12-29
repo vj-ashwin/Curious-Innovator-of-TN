@@ -50,10 +50,7 @@ export const projects = [
     title: 'This website',
     description: 'My personal portfolio and dashboard.',
     tags: ['React', 'Vite', 'Firebase'],
-    // Feeds on the Home page. An empty value hides that feed.
-  githubUser: 'vj-ashwin',
-  youtubeChannel: 'UCjUb2LTN4XrBfjRFd4WNGIg',
-  links: [
+    links: [
       { label: 'Live site', url: 'https://curious-innovator-of-tn.vercel.app/' },
       { label: 'Source', url: 'https://github.com/vj-ashwin/Curious-Innovator-of-TN' },
     ],

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useContent } from '../content-context.jsx'
+import ErrorBoundary from './ErrorBoundary.jsx'
 
 const titles = {
   '/home': 'Home',
@@ -40,7 +41,9 @@ export default function Layout() {
         </nav>
       </header>
       <main>
-        <Outlet />
+        <ErrorBoundary key={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <nav className="bottom" aria-label="About and contact">
         <NavLink to="/about">About us</NavLink>

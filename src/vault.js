@@ -34,6 +34,19 @@ export async function createVault(password) {
   return { key, meta: { salt, check: await encrypt(key, CHECK) } }
 }
 
+export const MIN_LENGTH = 12
+const COMMON = /password|passw0rd|qwerty|asdfgh|zxcvbn|letmein|welcome|iloveyou|admin|abcdef|abc123|0?123456(7(89?0?)?)?|1234|987654(3(21?0?)?)?/g
+
+// Returns what is wrong with a new master password, or an empty string.
+export function passwordProblem(password) {
+  if (password.length < MIN_LENGTH) return `Use at least ${MIN_LENGTH} characters.`
+  const rest = password.toLowerCase().replace(COMMON, '')
+  if (rest.length < 8 || new Set(rest).size < 6) {
+    return 'That password is too easy to guess. Try four or more random words.'
+  }
+  return ''
+}
+
 export async function openVault(password, meta) {
   const key = await deriveKey(password, meta.salt)
   try {

@@ -2,7 +2,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() {
-      return request.auth != null && request.auth.token.email_verified;
+      return request.auth != null && request.auth.token.email_verified
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
     function isOwner() {
       return signedIn() && request.auth.token.email == 'OWNER_EMAIL';
@@ -12,16 +13,77 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/users/$(request.auth.token.email))
              .data.get(permission, false) == true);
     }
+    function validSite(data) {
+      return data.keys().hasOnly(['name', 'tagline', 'summary', 'about', 'links', 'githubUser', 'youtubeChannel'])
+        && data.name is string
+        && data.tagline is string
+        && data.summary is string
+        && data.about is list
+        && data.links is list
+        && data.get('githubUser', '') is string
+        && data.get('youtubeChannel', '') is string;
+    }
+    function validProject(data) {
+      // "photos" is an unused field on projects saved by earlier versions.
+      return data.keys().hasOnly(['title', 'description', 'tags', 'links', 'order', 'photos'])
+        && data.title is string
+        && data.description is string
+        && data.tags is list
+        && data.links is list
+        && data.order is number;
+    }
+    function validApp(data) {
+      return data.keys().hasOnly(['name', 'version', 'platform', 'size', 'checksum', 'url', 'createdAt'])
+        && data.name is string
+        && data.version is string
+        && data.platform in ['Android', 'Windows']
+        && data.size is string
+        && data.checksum is string
+        && data.url.matches('https://github[.]com/[^/]+/[^/]+/releases/download/[^/]+/[^/]+')
+        && data.createdAt is number;
+    }
+    function validPhoto(data) {
+      return data.keys().hasOnly(['on', 'data', 'alt', 'caption', 'createdAt'])
+        && data.on is string
+        && data.data is string
+        && data.data.size() < 400000
+        && data.data.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+')
+        && data.alt is string
+        && data.alt.size() <= 300
+        && data.get('caption', '') is string
+        && data.get('caption', '').size() <= 200
+        && data.createdAt is number;
+    }
+    function validVault(data) {
+      return data.keys().hasOnly(['salt', 'check'])
+        && data.salt is string
+        && data.salt.size() == 24
+        && data.check.keys().hasOnly(['iv', 'data'])
+        && data.check.iv is string
+        && data.check.data is string;
+    }
     match /users/{email} {
       allow read: if isOwner() || (signedIn() && request.auth.token.email == email);
       allow write: if isOwner();
     }
-    match /site/{id}     { allow read: if true; allow write: if can('content'); }
-    match /projects/{id} { allow read: if true; allow write: if can('content'); }
-    match /apps/{id}     { allow read: if true; allow write: if can('apps'); }
+    match /site/{id} {
+      allow read: if true;
+      allow create, update: if can('content') && validSite(request.resource.data);
+      allow delete: if can('content');
+    }
+    match /projects/{id} {
+      allow read: if true;
+      allow create, update: if can('content') && validProject(request.resource.data);
+      allow delete: if can('content');
+    }
+    match /apps/{id} {
+      allow read: if true;
+      allow create, update: if can('apps') && validApp(request.resource.data);
+      allow delete: if can('apps');
+    }
     match /photos/{id} {
       allow read: if true;
-      allow create, update: if can('content') && request.resource.data.data.size() < 400000;
+      allow create, update: if can('content') && validPhoto(request.resource.data);
       allow delete: if can('content');
     }
     match /comments/{id} {
@@ -35,10 +97,18 @@ service cloud.firestore {
         && request.resource.data.message.size() <= 1000
         && request.resource.data.createdAt == request.time
         && request.resource.data.status == 'new';
-      allow read, update, delete: if can('inbox');
+      allow update: if can('inbox')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'read'];
+      allow read, delete: if can('inbox');
     }
-    match /private/{document=**} {
-      allow read, write: if can('private');
+    match /private/shared/{name}/{id} {
+      allow read, write: if can('private') && name in ['notes', 'codes', 'todos', 'events'];
+    }
+    // Without this record no code can be opened, so it can be replaced but never deleted.
+    match /private/shared/vault/meta {
+      allow read: if can('private');
+      allow create, update: if can('private') && validVault(request.resource.data);
     }
   }
 }

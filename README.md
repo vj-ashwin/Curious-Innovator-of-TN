@@ -61,6 +61,8 @@ These are under **Admin** for anyone with the private permission. No extra setup
 - They keep working offline and sync when the device reconnects. **Sign out** removes the offline copy from that device, so sign out on shared computers.
 - To install the site, open the live address on your phone and choose **Add to Home screen** (or **Install app**). This needs the deployed site; `npm run dev` does not run the service worker.
 - Codes are locked with a master password of at least 12 characters. It cannot be recovered.
+- The codes page locks after 5 minutes without activity, or 1 minute in the background. Unsaved changes on it are lost.
+- Use **Codes > Download a backup** after adding codes or changing the master password. The file is encrypted and needs the master password from that time. **Restore a backup** brings back missing codes.
 - **Add to Google Calendar** on an event copies it once, and Google Calendar handles the reminder. Later edits or deletions are not copied.
 
 ## Home page feeds
