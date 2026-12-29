@@ -13,6 +13,7 @@ import Content from './pages/admin/Content.jsx'
 import Inbox from './pages/admin/Inbox.jsx'
 import Notes from './pages/admin/Notes.jsx'
 import PrivateOnly from './pages/admin/PrivateOnly.jsx'
+import SignIns from './pages/admin/SignIns.jsx'
 import Today from './pages/admin/Today.jsx'
 import Todos from './pages/admin/Todos.jsx'
 import Contact from './pages/Contact.jsx'
@@ -42,6 +43,7 @@ const router = createBrowserRouter(
           <Route path="todos" element={<Todos />} />
           <Route path="calendar" element={<Calendar />} />
         </Route>
+        <Route path="signins" element={<SignIns />} />
         <Route path="access" element={<Access />} />
       </Route>
       <Route path="*" element={<NotFound />} />

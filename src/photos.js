@@ -15,6 +15,8 @@ async function load(on) {
     .sort((a, b) => a.createdAt - b.createdAt)
 }
 
+export const loadPhotos = (on) => (db ? cached(on) : Promise.resolve([]))
+
 // Photos are fetched only on the page that shows them, then kept until they change.
 function cached(on) {
   if (!loaded.has(on)) {

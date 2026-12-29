@@ -67,8 +67,21 @@ These are under **Admin** for anyone with the private permission. No extra setup
 
 ## Home page feeds
 
-Latest GitHub repositories and YouTube uploads appear on Home without any API key. Change or clear the GitHub username and YouTube channel ID under **Admin > Content**.
+Latest GitHub repositories need no API key. Change or clear the GitHub username and YouTube channel ID under **Admin > Content**.
 
+**Most viewed videos** need a free YouTube API key. Without it, Home shows a player with the latest uploads. If any step asks for a payment card, stop.
+
+1. In the [Google Cloud console](https://console.cloud.google.com/apis/library/youtube.googleapis.com), select the Firebase project and enable **YouTube Data API v3**.
+2. Under **APIs & Services > Credentials**, select **Create credentials > API key**.
+3. Open the new key. Under **Application restrictions**, choose **Websites** and add `https://curious-innovator-of-tn.vercel.app/*`, `http://localhost:5173/*` and `http://localhost:4173/*`. Under **API restrictions**, allow only **YouTube Data API v3**. Visitors can see this key, so these limits matter.
+4. Set `VITE_YOUTUBE_API_KEY` in `.env.local` and in Vercel, then restart or redeploy.
+
+The 4 videos are updated once a day for each visitor. To choose some yourself, add their links under **Admin > Content**.
+
+## Backgrounds and sign-ins
+
+- **Background images** are under **Admin > Content**. Without any, the circuit design from the YouTube banner is shown.
+- **Admin > Sign-ins** lists who signed in and when, including accounts without access. Only the owner can delete entries. Publish `firestore.rules` again for this to work.
 ## Deploy to Vercel
 
 Run these in this folder:

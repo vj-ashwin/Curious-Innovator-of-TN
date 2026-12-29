@@ -4,7 +4,7 @@ import {
   signInWithPopup,
   signOut as firebaseSignOut,
 } from 'firebase/auth'
-import { clearIndexedDbPersistence, doc, getDocFromServer, getDocsFromServer, collection, terminate } from 'firebase/firestore'
+import { addDoc, clearIndexedDbPersistence, doc, getDocFromServer, getDocsFromServer, collection, serverTimestamp, terminate } from 'firebase/firestore'
 import { createContext, useContext, useEffect, useState } from 'react'
 import { auth, db } from './firebase.js'
 
@@ -48,6 +48,15 @@ async function loadAccess(user) {
   }
 }
 
+async function signIn() {
+  const { user } = await signInWithPopup(auth, new GoogleAuthProvider())
+  addDoc(collection(db, 'signins'), {
+    name: (user.displayName ?? '').slice(0, 100),
+    email: user.email,
+    at: serverTimestamp(),
+  }).catch((error) => console.warn('Could not record the sign-in', error))
+}
+
 // Signing out also removes the offline copy of private data from this device.
 async function signOut() {
   if (!navigator.onLine && !window.confirm('You are offline. Changes that have not synced will be lost. Sign out?')) return
@@ -87,7 +96,7 @@ export function AuthProvider({ children }) {
     <AuthContext
       value={{
         ...state,
-        signIn: () => signInWithPopup(auth, new GoogleAuthProvider()),
+        signIn,
         signOut,
       }}
     >
@@ -97,3 +106,5 @@ export function AuthProvider({ children }) {
 }
 
 export const useAuth = () => useContext(AuthContext)
+
+export const isAdmin = ({ user, loading, can }) => Boolean(user) && !loading && permissions.some(([name]) => can(name))

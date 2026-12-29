@@ -14,14 +14,16 @@ service cloud.firestore {
              .data.get(permission, false) == true);
     }
     function validSite(data) {
-      return data.keys().hasOnly(['name', 'tagline', 'summary', 'about', 'links', 'githubUser', 'youtubeChannel'])
+      return data.keys().hasOnly(['name', 'tagline', 'summary', 'about', 'links', 'githubUser', 'youtubeChannel', 'videos', 'showBackground'])
         && data.name is string
         && data.tagline is string
         && data.summary is string
         && data.about is list
         && data.links is list
         && data.get('githubUser', '') is string
-        && data.get('youtubeChannel', '') is string;
+        && data.get('youtubeChannel', '') is string
+        && data.get('videos', []) is list
+        && data.get('showBackground', true) is bool;
     }
     function validProject(data) {
       // "photos" is an unused field on projects saved by earlier versions.
@@ -65,6 +67,16 @@ service cloud.firestore {
     match /users/{email} {
       allow read: if isOwner() || (signedIn() && request.auth.token.email == email);
       allow write: if isOwner();
+    }
+    match /signins/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'email', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.at == request.time;
+      allow read: if can('content') || can('apps') || can('inbox') || can('private');
+      allow delete: if isOwner();
     }
     match /site/{id} {
       allow read: if true;

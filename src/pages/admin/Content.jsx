@@ -4,7 +4,7 @@ import { useAuth } from '../../auth.jsx'
 import { publishStarterContent, useContent } from '../../content-context.jsx'
 import { db } from '../../firebase.js'
 import { deletePhotos } from '../../photos.js'
-import { linksToText, textToLinks } from './links.js'
+import { linksToText, textToLinks, textToVideos } from './links.js'
 import Photos from './Photos.jsx'
 
 function useSave() {
@@ -45,6 +45,8 @@ function SiteForm() {
         links: textToLinks(data.get('links')),
         githubUser: data.get('githubUser').trim(),
         youtubeChannel: data.get('youtubeChannel').trim(),
+        videos: textToVideos(data.get('videos')),
+        showBackground: data.has('showBackground'),
       }, { merge: true })
       await reload()
     })
@@ -71,6 +73,14 @@ function SiteForm() {
         <label>
           YouTube channel ID, starting with UC (leave empty to hide)
           <input name="youtubeChannel" defaultValue={site.youtubeChannel} pattern="\s*(UC[A-Za-z0-9_\-]{22})?\s*" />
+        </label>
+        <label>
+          Videos to show first (up to 4 YouTube links, one per line; the most viewed fill the other places)
+          <textarea name="videos" rows={4} defaultValue={site.videos.join('\n')} />
+        </label>
+        <label className="check">
+          <input type="checkbox" name="showBackground" defaultChecked={site.showBackground} />
+          Show background images
         </label>
         <button type="submit" className="button">Save page text</button>
       </fieldset>
@@ -176,6 +186,11 @@ export default function Content() {
       <SiteForm />
       <h2>About us photos</h2>
       <Photos on="about" />
+      <h2>Background images</h2>
+      <p className="muted">
+        Pages take turns when there are several. One to three keeps the site fast. With none, the circuit design is shown.
+      </p>
+      <Photos on="background" />
       <h2>Projects</h2>
       {projects.map((project) => (
         <details key={project.id} className="card">

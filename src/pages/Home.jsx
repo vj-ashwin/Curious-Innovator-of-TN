@@ -7,7 +7,7 @@ export default function Home() {
   const { site } = useContent()
   return (
     <>
-      <h1>Home</h1>
+      <h1>{site.name}</h1>
       <p>{site.summary}</p>
       <div className="grid">
         <Link to="/projects" className="card">
@@ -20,7 +20,7 @@ export default function Home() {
         </Link>
       </div>
       <GitHubFeed user={site.githubUser} />
-      <YouTubeFeed channel={site.youtubeChannel} />
+      <YouTubeFeed channel={site.youtubeChannel} links={site.videos} />
       <SocialLinks />
     </>
   )

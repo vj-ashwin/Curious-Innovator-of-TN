@@ -12,6 +12,9 @@ export const site = {
   // Feeds on the Home page. An empty value hides that feed.
   githubUser: 'vj-ashwin',
   youtubeChannel: 'UCjUb2LTN4XrBfjRFd4WNGIg',
+  // Links of videos to show before the most viewed ones.
+  videos: [],
+  showBackground: true,
   links: [
     { label: 'GitHub', url: 'https://github.com/vj-ashwin/' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ashwin-v-j-66b2a7329' },

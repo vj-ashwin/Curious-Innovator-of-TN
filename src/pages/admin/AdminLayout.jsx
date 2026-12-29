@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router'
-import { permissions, useAuth } from '../../auth.jsx'
+import { isAdmin, useAuth } from '../../auth.jsx'
 import { auth } from '../../firebase.js'
-import { confirmLeave, useUnsavedWarning } from './unsaved.js'
+import { useUnsavedWarning } from './unsaved.js'
 
 export default function AdminLayout() {
-  const { loading, user, isOwner, can, error, signIn, signOut } = useAuth()
+  const access = useAuth()
+  const { loading, user, isOwner, can, error, signIn } = access
   const [signInError, setSignInError] = useState('')
   useUnsavedWarning()
 
@@ -15,7 +16,8 @@ export default function AdminLayout() {
   if (!user) {
     return (
       <>
-        <h1>Admin</h1>
+        <h1>Sign in</h1>
+        <p>Your name, email address and the time are recorded when you sign in. Only the site admins can see them.</p>
         <button
           type="button"
           className="button"
@@ -31,16 +33,17 @@ export default function AdminLayout() {
     )
   }
 
-  const allowed = isOwner || permissions.some(([name]) => can(name))
+  const allowed = isAdmin(access)
 
   return (
     <>
-      <p className="muted">
-        Signed in as {user.email}{' '}
-        <button type="button" onClick={() => confirmLeave() && signOut()}>Sign out</button>
-      </p>
       {error && <p role="alert">Could not check your access: {error}</p>}
-      {!allowed && !error && <p role="alert">This account does not have access.</p>}
+      {!allowed && !error && (
+        <>
+          <h1>Signed in</h1>
+          <p role="alert">You are signed in as {user.email}. This account does not have access to the admin pages.</p>
+        </>
+      )}
       {allowed && (
         <>
           <nav aria-label="Admin">
@@ -56,6 +59,7 @@ export default function AdminLayout() {
                 <NavLink to="/admin/calendar">Calendar</NavLink>
               </>
             )}
+            <NavLink to="/admin/signins">Sign-ins</NavLink>
             {isOwner && <NavLink to="/admin/access">Access</NavLink>}
           </nav>
           <Outlet />

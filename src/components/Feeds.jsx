@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { loadVideos, videoId } from '../youtube.js'
 
 const loaded = new Map()
 
@@ -54,8 +55,43 @@ export function GitHubFeed({ user }) {
   )
 }
 
-export function YouTubeFeed({ channel }) {
-  if (!/^UC[\w-]{22}$/.test(channel ?? '')) return null
+function VideoCards({ videos }) {
+  return (
+    <>
+      <h2>Popular videos</h2>
+      <div className="grid videos">
+        {videos.map((video) => (
+          <a key={video.id} href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer" className="card">
+            <img src={`https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" />
+            <strong>{video.title ?? 'Watch on YouTube'}</strong>
+          </a>
+        ))}
+      </div>
+    </>
+  )
+}
+
+export function YouTubeFeed({ channel: channelId, links }) {
+  const channel = /^UC[\w-]{22}$/.test(channelId ?? '') ? channelId : ''
+  const pinned = links.map(videoId).filter(Boolean).slice(0, 4).join()
+  const [result, setResult] = useState(null)
+  const source = `${channel} ${pinned}`
+
+  useEffect(() => {
+    if (!channel && !pinned) return
+    let current = true
+    loadVideos(channel, pinned ? pinned.split(',') : [])
+      .catch((error) => console.warn('Could not load videos', error))
+      .then((videos) => current && setResult({ source: `${channel} ${pinned}`, videos }))
+    return () => {
+      current = false
+    }
+  }, [channel, pinned])
+
+  if ((!channel && !pinned) || result?.source !== source) return null
+  if (result.videos?.length > 0) return <VideoCards videos={result.videos} />
+  // Without an answer from YouTube, show what can be shown without a key.
+  if (pinned) return <VideoCards videos={pinned.split(',').map((id) => ({ id }))} />
 
   return (
     <>

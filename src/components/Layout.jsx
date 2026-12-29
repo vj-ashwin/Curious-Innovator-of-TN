@@ -1,6 +1,9 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { isAdmin, useAuth } from '../auth.jsx'
 import { useContent } from '../content-context.jsx'
+import Account from './Account.jsx'
+import Backdrop from './Backdrop.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
 
 const titles = {
@@ -17,12 +20,14 @@ const titles = {
   '/admin/codes': 'Codes',
   '/admin/todos': 'To-dos',
   '/admin/calendar': 'Calendar',
+  '/admin/signins': 'Sign-ins',
   '/admin/access': 'Access',
 }
 
 export default function Layout() {
   const { pathname } = useLocation()
   const { site } = useContent()
+  const access = useAuth()
 
   useEffect(() => {
     const title = titles[pathname.replace(/\/$/, '')]
@@ -32,13 +37,18 @@ export default function Layout() {
 
   return (
     <>
-      <header className="top">
-        <Link to="/" className="brand">{site.name}</Link>
-        <nav aria-label="Main">
-          <NavLink to="/home">Home</NavLink>
-          <NavLink to="/projects">Projects</NavLink>
-          <NavLink to="/downloads">Downloads</NavLink>
-        </nav>
+      <Backdrop />
+      <header>
+        <div className="top">
+          <Link to="/" className="brand">{site.name}</Link>
+          <nav aria-label="Main">
+            <NavLink to="/home">Home</NavLink>
+            <NavLink to="/projects">Projects</NavLink>
+            <NavLink to="/downloads">Downloads</NavLink>
+            {isAdmin(access) && <NavLink to="/admin">Admin</NavLink>}
+          </nav>
+          <Account />
+        </div>
       </header>
       <main>
         <ErrorBoundary key={pathname}>

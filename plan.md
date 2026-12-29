@@ -75,6 +75,7 @@ Any Google account can complete the Google sign-in screen, but an email that is 
 | `photos/{id}` | Image data, description, where it is shown (`about` or a project id) | Everyone | `content` |
 | `apps/{id}` | Name, version, platform, size, checksum, download URL | Everyone | `apps` |
 | `comments/{id}` | Name, message, time, status | `inbox` | Anyone can create; `inbox` can update and delete |
+| `signins/{id}` | Name, email, time of each sign-in | Any admin | The person signing in can create; owner can delete |
 | `private/shared/notes`, `codes`, `todos`, `events` | Shared private data | `private` | `private` |
 
 Emails are stored in lowercase.
@@ -148,16 +149,17 @@ Encrypt in the browser (Web Crypto, AES-GCM, key derived from a master password)
 Admins need the master password, as well as `private` permission, to read the codes. Removing an admin does not make them forget it, so change the master password and re-encrypt the codes afterwards.
 
 ## 9. Build phases
-- [ ] **1. Setup:** repo, React app, Firebase project, Vercel deploy.
-- [ ] **2. Public site:** all public pages, mobile layout.
-- [ ] **3. Login and editor:** Google sign-in, security rules, access manager, starting admins, content editing.
-- [ ] **4. Files:** photos in Firestore, app links from GitHub Releases, downloads page.
-- [ ] **4A. Photo editing:** captions, rotate, replace, reorder.
-- [ ] **5. Comments:** form, App Check for spam, inbox.
-- [ ] **6. Personal tools:** notes, codes, to-dos, calendar, offline sync, installable PWA.
-- [ ] **7. Extras:** "Add to Google Calendar" button on events (Google Calendar then sends the reminders), latest GitHub repositories and YouTube uploads on Home, both editable by admins. No API keys or sign-in scopes; full two-way calendar sync was not chosen.
+- [x] **1. Setup:** repo, React app, Firebase project, Vercel deploy.
+- [x] **2. Public site:** all public pages, mobile layout.
+- [x] **3. Login and editor:** Google sign-in, security rules, access manager, starting admins, content editing.
+- [x] **4. Files:** photos in Firestore, app links from GitHub Releases, downloads page.
+- [x] **4A. Photo editing:** captions, rotate, replace, reorder.
+- [x] **5. Comments:** form, App Check for spam, inbox.
+- [x] **6. Personal tools:** notes, codes, to-dos, calendar, offline sync, installable PWA.
+- [x] **7. Extras:** "Add to Google Calendar" button on events (Google Calendar then sends the reminders), latest GitHub repositories and YouTube uploads on Home, both editable by admins. No API keys or sign-in scopes; full two-way calendar sync was not chosen.
 - [x] **7A. Codes and rules hardening** (report items S2, S3, S4, S6, S7, S9): the codes page locks itself, encrypted backup and restore, stronger master passwords, rules that check what admins save, and an error message instead of a blank page. Admins can still add and edit all public content, including photos, from the website.
 - [x] **7B. Easier and safer to use** (report items S5, U1, U2, L1, L3): larger buttons and links, the Enter button clear of the bottom bar on small phones, no sideways scrolling on the Content page, a warning before unsaved admin changes are lost, and protective headers.
+- [x] **8. UI improvements:** see section 12.
 
 ## 10. Done when
 - A signed-out visitor can browse, download and comment, but cannot read the inbox or private data.
@@ -183,6 +185,7 @@ Admins need the master password, as well as `private` permission, to read the co
 ### Progress
 - **Phase 7A** (completed 29 December 2026): S2, S3, S4, S6, S7 and S9, plus the `src/content.js` clean-up. The rule changes take effect only after `firestore.rules` is published in Firebase.
 - **Phase 7B** (completed 29 December 2026): S5, U1, U2, L1 and L3. The headers take effect after the next deploy.
+- **Phase 8** (completed 29 December 2026): section 12. It also covers U6 in part: Home now leads with the site name and has a background.
 - **Remaining limits:** someone with `private` can still delete codes or replace the vault record, so download a backup regularly. The rules check that lists are lists, but not each item inside them.
 
 ### Fix first
@@ -253,7 +256,7 @@ Admins need the master password, as well as `private` permission, to read the co
 - The phases in section 9 are still unticked, although git history records them all as completed.
 - `src/content.js` has `githubUser` and `youtubeChannel` copied into the "This website" project by mistake. Remove them from that entry.
 
-## 12. UI improvements (Phase 8, planned, not built)
+## 12. UI improvements (Phase 8)
 
 **Goal:** make the website look attractive on phones and laptops.
 
@@ -265,7 +268,8 @@ Admins need the master password, as well as `private` permission, to read the co
 
 **YouTube videos**
 - Show 4 videos as cards with thumbnails, favouring the most viewed.
-- Without an API key, admins choose the 4 videos by pasting their links. Picking the most viewed automatically would need a free YouTube API key. To be decided before building.
+- **Decided:** the most viewed are picked automatically with a free YouTube Data API key, which the owner creates. Admins can pin videos of their choice; pinned videos come first. Without a key, or if YouTube refuses it, the existing video player is shown.
+- The result is kept in the visitor's browser for a day, to stay within the free 10,000 units a day.
 
 **Background and look**
 - Use the images from the YouTube channel banner as page backgrounds.
