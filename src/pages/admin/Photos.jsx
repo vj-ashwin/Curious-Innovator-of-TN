@@ -70,7 +70,7 @@ export default function Photos({ on }) {
                 Move later
               </button>
               <button type="button" onClick={() => run(() => rotatePhoto(photo))}>Rotate</button>
-              <button type="button" onClick={() => remove(photo)}>Remove</button>
+              <button type="button" className="danger" onClick={() => remove(photo)}>Remove</button>
             </div>
             <label>Replace photo<input type="file" accept={accept} onChange={(event) => replace(photo, event)} /></label>
           </fieldset>

@@ -3,6 +3,8 @@ import { useState } from 'react'
 import SocialLinks from '../components/SocialLinks.jsx'
 import { db } from '../firebase.js'
 
+const wait = (time) => new Promise((resolve) => setTimeout(resolve, time, 'slow'))
+
 export default function Contact() {
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
@@ -17,10 +19,20 @@ export default function Contact() {
     const message = data.get('message').trim()
     if (!name || !message) return setStatus('Enter your name and a message.')
 
+    if (!navigator.onLine) return setStatus('You are offline. Connect to the internet, then select Send again.')
+
     setBusy(true)
     setStatus('Sending…')
     try {
-      await addDoc(collection(db, 'comments'), { name, message, createdAt: serverTimestamp(), status: 'new' })
+      const sent = addDoc(collection(db, 'comments'), { name, message, createdAt: serverTimestamp(), status: 'new' })
+      if ((await Promise.race([sent, wait(10000)])) === 'slow') {
+        // Firestore keeps the comment on this device and sends it itself, so sending again would post it twice.
+        setBusy(false)
+        form.reset()
+        setStatus('The connection is slow. Your comment is saved and will be sent when you are back online. No need to send it again.')
+        await sent
+        return setStatus((current) => (current.startsWith('The connection') ? 'Thank you. Your comment was sent.' : current))
+      }
       form.reset()
       setStatus('Thank you. Your comment was sent.')
     } catch (error) {
@@ -33,7 +45,7 @@ export default function Contact() {
 
   return (
     <>
-      <h1>Contact us</h1>
+      <h1>Contact</h1>
       <SocialLinks />
       <h2>Leave a comment</h2>
       <p className="muted">Comments are private and only visible to the site admins.</p>

@@ -6,7 +6,7 @@ export default function SocialLinks() {
     <ul className="links">
       {site.links.map((link) => (
         <li key={link.url}>
-          <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+          <a href={link.url} target="_blank" rel="noreferrer" className="pill">{link.label}</a>
         </li>
       ))}
     </ul>

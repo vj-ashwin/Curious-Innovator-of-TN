@@ -42,7 +42,7 @@ export default function Inbox() {
       {!comments && !status && <p className="muted">Loading…</p>}
       {comments?.length === 0 && <p className="muted">No comments yet.</p>}
       {comments?.map((comment) => (
-        <article key={comment.id} className="card">
+        <article key={comment.id} className="card stack">
           <h2>
             {comment.name} {comment.status === 'new' && <small>(new)</small>}
           </h2>
@@ -60,6 +60,7 @@ export default function Inbox() {
             </button>
             <button
               type="button"
+              className="danger"
               disabled={busy}
               onClick={() => {
                 if (window.confirm('Delete this comment?')) run(() => deleteDoc(doc(db, 'comments', comment.id)))

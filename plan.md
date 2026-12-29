@@ -160,6 +160,11 @@ Admins need the master password, as well as `private` permission, to read the co
 - [x] **7A. Codes and rules hardening** (report items S2, S3, S4, S6, S7, S9): the codes page locks itself, encrypted backup and restore, stronger master passwords, rules that check what admins save, and an error message instead of a blank page. Admins can still add and edit all public content, including photos, from the website.
 - [x] **7B. Easier and safer to use** (report items S5, U1, U2, L1, L3): larger buttons and links, the Enter button clear of the bottom bar on small phones, no sideways scrolling on the Content page, a warning before unsaved admin changes are lost, and protective headers.
 - [x] **8. UI improvements:** see section 12.
+- [x] **8A. Colourful redesign** (report items U3, U4, U5, U6, U7, L2, L4):
+  - Colourful and playful look in the blue and cyan of the YouTube banner, with a rounded heading font and gentle movement (off for visitors who ask for less motion).
+  - Home leads with a photo, introduction, main buttons and up to 3 featured projects. Admins can change all of them.
+  - Project cards with large pictures, tags as labels and link buttons.
+  - Pages open at once with saved or built-in text; the comment form no longer gets stuck; one-row admin menu on phones; red Delete buttons; spaced cards; "About" and "Contact".
 
 ## 10. Done when
 - A signed-out visitor can browse, download and comment, but cannot read the inbox or private data.
@@ -186,6 +191,8 @@ Admins need the master password, as well as `private` permission, to read the co
 - **Phase 7A** (completed 29 December 2026): S2, S3, S4, S6, S7 and S9, plus the `src/content.js` clean-up. The rule changes take effect only after `firestore.rules` is published in Firebase.
 - **Phase 7B** (completed 29 December 2026): S5, U1, U2, L1 and L3. The headers take effect after the next deploy.
 - **Phase 8** (completed 29 December 2026): section 12. It also covers U6 in part: Home now leads with the site name and has a background.
+- **Phase 8A** (completed 29 December 2026): U3, U4, U5, U6, U7, L2 and L4. For U4, pages no longer wait for the database; the admin code is still sent to every visitor, because it is small next to Firebase itself.
+- **Still open:** S1 (App Check), S8, S10 and U8 (planned with phase 9).
 - **Remaining limits:** someone with `private` can still delete codes or replace the vault record, so download a backup regularly. The rules check that lists are lists, but not each item inside them.
 
 ### Fix first

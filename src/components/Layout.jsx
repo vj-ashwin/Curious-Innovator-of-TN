@@ -10,8 +10,8 @@ const titles = {
   '/home': 'Home',
   '/projects': 'Projects',
   '/downloads': 'Downloads',
-  '/about': 'About us',
-  '/contact': 'Contact us',
+  '/about': 'About',
+  '/contact': 'Contact',
   '/admin': 'Admin',
   '/admin/content': 'Content',
   '/admin/apps': 'Apps',
@@ -56,8 +56,8 @@ export default function Layout() {
         </ErrorBoundary>
       </main>
       <nav className="bottom" aria-label="About and contact">
-        <NavLink to="/about">About us</NavLink>
-        <NavLink to="/contact">Contact us</NavLink>
+        <NavLink to="/about">About</NavLink>
+        <NavLink to="/contact">Contact</NavLink>
       </nav>
     </>
   )

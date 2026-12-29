@@ -54,7 +54,7 @@ export default function SignIns() {
         })}
       </ul>
       {isOwner && entries?.length > 0 && (
-        <button type="button" disabled={busy} onClick={clear}>Delete these entries</button>
+        <button type="button" className="danger" disabled={busy} onClick={clear}>Delete these entries</button>
       )}
     </>
   )

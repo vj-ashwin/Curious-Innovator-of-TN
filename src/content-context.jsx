@@ -10,6 +10,33 @@ const starter = {
   apps: starterApps,
   published: false,
 }
+const COPY = 'site-content'
+
+// The last content seen on this device, so a repeat visit does not wait for the database.
+function savedCopy() {
+  try {
+    return JSON.parse(localStorage.getItem(COPY))
+  } catch {
+    return null
+  }
+}
+
+function saveCopy(content) {
+  // A damaged record must not be kept, or the page would stay broken after it is repaired.
+  if (!Array.isArray(content.site.links) || !Array.isArray(content.site.about)) return
+  try {
+    localStorage.setItem(COPY, JSON.stringify(content))
+  } catch {
+    // Storage can be full or blocked; the site still works.
+  }
+}
+
+// status: "loading" (built-in text), "saved" (copy from an earlier visit), "ready" or "failed".
+function initial() {
+  if (!db) return { ...starter, status: 'failed' }
+  const copy = savedCopy()
+  return copy ? { ...copy, status: 'saved' } : { ...starter, status: 'loading' }
+}
 
 async function loadApps() {
   try {
@@ -48,25 +75,28 @@ export async function publishStarterContent() {
 }
 
 export function ContentProvider({ children }) {
-  const [content, setContent] = useState(db ? null : starter)
+  const [content, setContent] = useState(initial)
 
   const reload = useCallback(async () => {
-    if (db) setContent(await load())
+    if (!db) return
+    const next = await load()
+    saveCopy(next)
+    setContent({ ...next, status: 'ready' })
   }, [])
 
   useEffect(() => {
     if (!db) return
-    const timeout = setTimeout(() => setContent((current) => current ?? starter), 6000)
+    const fail = () => setContent((current) => (current.status === 'ready' ? current : { ...current, status: 'failed' }))
+    const timeout = setTimeout(fail, 6000)
     reload()
       .catch((error) => {
         console.warn('Could not load content', error)
-        setContent(starter)
+        fail()
       })
       .finally(() => clearTimeout(timeout))
     return () => clearTimeout(timeout)
   }, [reload])
 
-  if (!content) return <p className="intro muted">Loading…</p>
   return <ContentContext value={{ ...content, reload }}>{children}</ContentContext>
 }
 

@@ -53,7 +53,7 @@ export default function Notes() {
               <p className="message">{note.body}</p>
               <div className="actions">
                 <button type="button" disabled={notes.items.some((item) => item.id === editing)} onClick={() => setEditing(note.id)}>Edit</button>
-                <button type="button" onClick={() => window.confirm(`Delete "${note.title}"?`) && notes.remove(note.id)}>
+                <button type="button" className="danger" onClick={() => window.confirm(`Delete "${note.title}"?`) && notes.remove(note.id)}>
                   Delete
                 </button>
               </div>

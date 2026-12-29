@@ -53,7 +53,7 @@ export function EventList({ events, list }) {
           <div className="actions">
             <a href={googleCalendarUrl(event)} target="_blank" rel="noreferrer">Add to Google Calendar</a>
             <button type="button" disabled={list.some((item) => item.id === editing)} onClick={() => setEditing(event.id)}>Edit</button>
-            <button type="button" onClick={() => window.confirm(`Delete "${event.title}"?`) && events.remove(event.id)}>
+            <button type="button" className="danger" onClick={() => window.confirm(`Delete "${event.title}"?`) && events.remove(event.id)}>
               Delete
             </button>
           </div>

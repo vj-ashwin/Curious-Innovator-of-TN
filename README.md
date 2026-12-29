@@ -78,8 +78,10 @@ Latest GitHub repositories need no API key. Change or clear the GitHub username 
 
 The 4 videos are updated once a day for each visitor. To choose some yourself, add their links under **Admin > Content**.
 
-## Backgrounds and sign-ins
+## Home page, backgrounds and sign-ins
 
+- **Your photo** is under **Admin > Content**. Without one, Home shows the photo from the YouTube banner.
+- **Featured projects:** tick **Feature on Home** on up to 3 projects. If none are ticked, the first 3 are shown. Publish `firestore.rules` again before saving projects.
 - **Background images** are under **Admin > Content**. Without any, the circuit design from the YouTube banner is shown.
 - **Admin > Sign-ins** lists who signed in and when, including accounts without access. Only the owner can delete entries. Publish `firestore.rules` again for this to work.
 ## Deploy to Vercel

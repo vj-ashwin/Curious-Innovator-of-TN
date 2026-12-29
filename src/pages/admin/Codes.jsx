@@ -171,7 +171,7 @@ function Code({ code, onSave, onRemove }) {
             <button type="button" onClick={() => setEditing(true)}>Edit</button>
           </>
         )}
-        <button type="button" onClick={() => window.confirm(`Delete "${code.title}"?`) && onRemove()}>Delete</button>
+        <button type="button" className="danger" onClick={() => window.confirm(`Delete "${code.title}"?`) && onRemove()}>Delete</button>
       </div>
       <p role="status">{copied}</p>
     </article>

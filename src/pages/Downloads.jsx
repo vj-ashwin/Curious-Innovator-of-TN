@@ -1,11 +1,11 @@
 import { useContent } from '../content-context.jsx'
 
 export default function Downloads() {
-  const { apps } = useContent()
+  const { apps, status } = useContent()
   return (
     <>
       <h1>Downloads</h1>
-      {apps.length === 0 && <p className="muted">No apps published yet.</p>}
+      {apps.length === 0 && <p className="muted">{status === 'loading' ? 'Loading…' : 'No apps published yet.'}</p>}
       <div className="grid">
         {apps.map((app) => (
           <article key={app.id} className="card">

@@ -27,12 +27,13 @@ service cloud.firestore {
     }
     function validProject(data) {
       // "photos" is an unused field on projects saved by earlier versions.
-      return data.keys().hasOnly(['title', 'description', 'tags', 'links', 'order', 'photos'])
+      return data.keys().hasOnly(['title', 'description', 'tags', 'links', 'order', 'photos', 'featured'])
         && data.title is string
         && data.description is string
         && data.tags is list
         && data.links is list
-        && data.order is number;
+        && data.order is number
+        && data.get('featured', false) is bool;
     }
     function validApp(data) {
       return data.keys().hasOnly(['name', 'version', 'platform', 'size', 'checksum', 'url', 'createdAt'])

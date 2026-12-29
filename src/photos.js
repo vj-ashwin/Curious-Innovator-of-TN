@@ -15,8 +15,6 @@ async function load(on) {
     .sort((a, b) => a.createdAt - b.createdAt)
 }
 
-export const loadPhotos = (on) => (db ? cached(on) : Promise.resolve([]))
-
 // Photos are fetched only on the page that shows them, then kept until they change.
 function cached(on) {
   if (!loaded.has(on)) {
@@ -46,6 +44,30 @@ export function usePhotos(on, version = 0) {
   }, [on, version])
 
   return photos
+}
+
+// Like usePhotos, but with a built-in image for when admins have not added any.
+// The database can be slow to answer, so the built-in image does not wait for it for long.
+export function useImages(on, fallback, refresh) {
+  const [images, setImages] = useState(null)
+
+  useEffect(() => {
+    let current = true
+    const timer = setTimeout(() => setImages((shown) => shown ?? [fallback]), 2000)
+    const photos = db ? cached(on) : Promise.resolve([])
+    photos
+      .catch((error) => {
+        console.warn('Could not load photos', error)
+        return []
+      })
+      .then((result) => current && setImages(result.length > 0 ? result.map((photo) => photo.data) : [fallback]))
+    return () => {
+      current = false
+      clearTimeout(timer)
+    }
+  }, [on, fallback, refresh])
+
+  return images
 }
 
 async function shrink(blob, { name = 'The photo', rotate = false } = {}) {

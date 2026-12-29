@@ -70,7 +70,7 @@ export default function Access() {
       <p>You ({user.email}) are the owner and always have full access.</p>
       {!people && <p className="muted">Loading…</p>}
       {people?.map(({ email, ...access }) => (
-        <fieldset key={email} className="card" disabled={busy}>
+        <fieldset key={email} className="card stack" disabled={busy}>
           <strong>{email}</strong>
           <Checkboxes
             values={access}
@@ -81,6 +81,7 @@ export default function Access() {
           <div className="actions">
             <button
               type="button"
+              className="danger"
               onClick={() => {
                 if (window.confirm(`Remove ${email}?`)) save(() => deleteDoc(doc(db, 'users', email)))
               }}

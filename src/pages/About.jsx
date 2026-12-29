@@ -7,7 +7,7 @@ export default function About() {
   const photos = usePhotos('about')
   return (
     <>
-      <h1>About us</h1>
+      <h1>About</h1>
       {site.about.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}

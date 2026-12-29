@@ -59,7 +59,7 @@ function SiteForm() {
         <label>Introduction<textarea name="tagline" rows={3} defaultValue={site.tagline} /></label>
         <label>Home summary<textarea name="summary" rows={4} defaultValue={site.summary} /></label>
         <label>
-          About us (leave a blank line between paragraphs)
+          About (leave a blank line between paragraphs)
           <textarea name="about" rows={12} defaultValue={site.about.join('\n\n')} />
         </label>
         <label>
@@ -106,6 +106,7 @@ function ProjectForm({ project }) {
         tags: data.get('tags').split(',').map((tag) => tag.trim()).filter(Boolean),
         links: textToLinks(data.get('links')),
         order: Number(data.get('order')),
+        featured: data.has('featured'),
       }, { merge: true })
       await reload()
     })
@@ -139,9 +140,13 @@ function ProjectForm({ project }) {
           Position (lower numbers show first)
           <input name="order" type="number" defaultValue={project?.order ?? 100} required />
         </label>
+        <label className="check">
+          <input type="checkbox" name="featured" defaultChecked={project?.featured} />
+          Feature on Home (the first 3 are shown)
+        </label>
         <div className="actions">
           <button type="submit" className="button">{project ? 'Save project' : 'Add project'}</button>
-          {project && <button type="button" onClick={remove}>Delete</button>}
+          {project && <button type="button" className="danger" onClick={remove}>Delete</button>}
         </div>
       </fieldset>
       <p role="status">{status}</p>
@@ -151,10 +156,22 @@ function ProjectForm({ project }) {
 
 export default function Content() {
   const { can } = useAuth()
-  const { projects, published, reload } = useContent()
+  const { projects, published, reload, status: loaded } = useContent()
   const { status, busy, save } = useSave()
 
   if (!can('content')) return <p role="alert">You cannot edit public pages.</p>
+
+  // Forms filled from an old copy could overwrite newer text.
+  if (loaded !== 'ready') {
+    return (
+      <>
+        <h1>Content</h1>
+        <p role="status">
+          {loaded === 'failed' ? 'The latest content could not be loaded. Check your connection and reload the page.' : 'Loading…'}
+        </p>
+      </>
+    )
+  }
 
   if (!published) {
     return (
@@ -184,7 +201,10 @@ export default function Content() {
       <h1>Content</h1>
       <h2>Page text</h2>
       <SiteForm />
-      <h2>About us photos</h2>
+      <h2>Your photo</h2>
+      <p className="muted">Shown at the top of Home. With several, the first is used; with none, the photo from the YouTube banner.</p>
+      <Photos on="profile" />
+      <h2>About page photos</h2>
       <Photos on="about" />
       <h2>Background images</h2>
       <p className="muted">

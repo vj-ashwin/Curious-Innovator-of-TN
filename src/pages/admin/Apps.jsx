@@ -66,10 +66,10 @@ export default function Apps() {
       <h2>Published</h2>
       {apps.length === 0 && <p className="muted">No apps published yet.</p>}
       {apps.map((app) => (
-        <article key={app.id} className="card">
+        <article key={app.id} className="card stack">
           <h3>{app.name} {app.version}</h3>
           <p className="muted">{app.platform} · {app.size}</p>
-          <button type="button" disabled={busy} onClick={() => remove(app)}>Remove</button>
+          <button type="button" className="danger" disabled={busy} onClick={() => remove(app)}>Remove</button>
         </article>
       ))}
     </>

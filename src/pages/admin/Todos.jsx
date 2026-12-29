@@ -55,7 +55,7 @@ export function TodoList({ todos, list }) {
           )}
           <div className="actions">
             <button type="button" disabled={list.some((item) => item.id === editing)} onClick={() => setEditing(todo.id)}>Edit</button>
-            <button type="button" onClick={() => window.confirm(`Delete "${todo.title}"?`) && todos.remove(todo.id)}>
+            <button type="button" className="danger" onClick={() => window.confirm(`Delete "${todo.title}"?`) && todos.remove(todo.id)}>
               Delete
             </button>
           </div>

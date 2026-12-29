@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router'
 import { isAdmin, useAuth } from '../../auth.jsx'
 import { auth } from '../../firebase.js'
 import { useUnsavedWarning } from './unsaved.js'
@@ -8,7 +8,15 @@ export default function AdminLayout() {
   const access = useAuth()
   const { loading, user, isOwner, can, error, signIn } = access
   const [signInError, setSignInError] = useState('')
+  const menu = useRef(null)
+  const { pathname } = useLocation()
   useUnsavedWarning()
+
+  // The menu scrolls sideways on phones, so bring the current page's link into view.
+  useEffect(() => {
+    const link = menu.current?.querySelector('.active')
+    if (link) menu.current.scrollLeft = link.offsetLeft - (menu.current.clientWidth - link.offsetWidth) / 2
+  }, [pathname, loading])
 
   if (!auth) return <p>Firebase is not configured.</p>
   if (loading) return <p className="muted">Loading…</p>
@@ -46,7 +54,7 @@ export default function AdminLayout() {
       )}
       {allowed && (
         <>
-          <nav aria-label="Admin">
+          <nav aria-label="Admin" className="menu" ref={menu}>
             <NavLink to="/admin" end>Today</NavLink>
             {can('content') && <NavLink to="/admin/content">Content</NavLink>}
             {can('apps') && <NavLink to="/admin/apps">Apps</NavLink>}
