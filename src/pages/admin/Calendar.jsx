@@ -20,7 +20,7 @@ function EventForm({ event: saved, date, onSave, onCancel }) {
     <form onSubmit={submit}>
       <fieldset>
         <label>Event<input name="title" defaultValue={saved?.title} required /></label>
-        <label>Date<input name="date" type="date" defaultValue={saved?.date ?? date} required /></label>
+        <label>Date<input key={date} name="date" type="date" defaultValue={saved?.date ?? date} required /></label>
         <label>Time (optional)<input name="time" type="time" defaultValue={saved?.time} /></label>
         <label>Details<textarea name="details" rows={3} defaultValue={saved?.details} /></label>
         <div className="actions">
@@ -50,9 +50,9 @@ export function EventList({ events, list }) {
         <>
           <strong>{event.time && `${event.time} · `}{event.title}</strong>
           {event.details && <p className="message">{event.details}</p>}
-          <a href={googleCalendarUrl(event)} target="_blank" rel="noreferrer">Add to Google Calendar</a>
           <div className="actions">
-            <button type="button" onClick={() => setEditing(event.id)}>Edit</button>
+            <a href={googleCalendarUrl(event)} target="_blank" rel="noreferrer">Add to Google Calendar</a>
+            <button type="button" disabled={list.some((item) => item.id === editing)} onClick={() => setEditing(event.id)}>Edit</button>
             <button type="button" onClick={() => window.confirm(`Delete "${event.title}"?`) && events.remove(event.id)}>
               Delete
             </button>
@@ -117,7 +117,7 @@ export default function Calendar() {
       {dayEvents.length + dayTodos.length === 0 && <p className="muted">Nothing on this day.</p>}
       <details className="card">
         <summary>Add an event</summary>
-        <EventForm key={selected} date={selected} onSave={(data) => events.add({ ...data, createdAt: Date.now() })} />
+        <EventForm date={selected} onSave={(data) => events.add({ ...data, createdAt: Date.now() })} />
       </details>
     </>
   )

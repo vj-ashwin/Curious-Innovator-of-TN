@@ -83,3 +83,9 @@ Accept the defaults (Vite is detected). Then add the `VITE_*` values from `.env.
 ```
 npx vercel --prod
 ```
+
+## Security headers
+
+`vercel.json` limits which outside addresses the site may use (`Content-Security-Policy`). When adding a new outside service, or changing the Firebase project, add its address there or the browser will block it.
+
+To test the headers before deploying, run `npm run build` and then `npm run preview`. `npm run dev` does not send them.

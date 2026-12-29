@@ -1,5 +1,6 @@
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router'
 import { AuthProvider } from './auth.jsx'
+import { ErrorMessage } from './components/ErrorBoundary.jsx'
 import Layout from './components/Layout.jsx'
 import { ContentProvider } from './content-context.jsx'
 import About from './pages/About.jsx'
@@ -21,36 +22,38 @@ import Intro from './pages/Intro.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Projects from './pages/Projects.jsx'
 
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route element={<Layout />} errorElement={<ErrorMessage />}>
+      <Route index element={<Intro />} />
+      <Route path="home" element={<Home />} />
+      <Route path="projects" element={<Projects />} />
+      <Route path="downloads" element={<Downloads />} />
+      <Route path="about" element={<About />} />
+      <Route path="contact" element={<Contact />} />
+      <Route path="admin" element={<AdminLayout />}>
+        <Route index element={<Today />} />
+        <Route path="content" element={<Content />} />
+        <Route path="apps" element={<Apps />} />
+        <Route path="inbox" element={<Inbox />} />
+        <Route element={<PrivateOnly />}>
+          <Route path="notes" element={<Notes />} />
+          <Route path="codes" element={<Codes />} />
+          <Route path="todos" element={<Todos />} />
+          <Route path="calendar" element={<Calendar />} />
+        </Route>
+        <Route path="access" element={<Access />} />
+      </Route>
+      <Route path="*" element={<NotFound />} />
+    </Route>,
+  ),
+)
+
 export default function App() {
   return (
     <AuthProvider>
       <ContentProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<Intro />} />
-              <Route path="home" element={<Home />} />
-              <Route path="projects" element={<Projects />} />
-              <Route path="downloads" element={<Downloads />} />
-              <Route path="about" element={<About />} />
-              <Route path="contact" element={<Contact />} />
-              <Route path="admin" element={<AdminLayout />}>
-                <Route index element={<Today />} />
-                <Route path="content" element={<Content />} />
-                <Route path="apps" element={<Apps />} />
-                <Route path="inbox" element={<Inbox />} />
-                <Route element={<PrivateOnly />}>
-                  <Route path="notes" element={<Notes />} />
-                  <Route path="codes" element={<Codes />} />
-                  <Route path="todos" element={<Todos />} />
-                  <Route path="calendar" element={<Calendar />} />
-                </Route>
-                <Route path="access" element={<Access />} />
-              </Route>
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
+        <RouterProvider router={router} />
       </ContentProvider>
     </AuthProvider>
   )

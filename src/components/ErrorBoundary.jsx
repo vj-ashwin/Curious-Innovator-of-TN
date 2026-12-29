@@ -1,5 +1,15 @@
 import { Component } from 'react'
 
+export function ErrorMessage() {
+  return (
+    <div role="alert">
+      <h1>Something went wrong</h1>
+      <p>This page could not be shown.</p>
+      <button type="button" className="button" onClick={() => window.location.reload()}>Reload</button>
+    </div>
+  )
+}
+
 export default class ErrorBoundary extends Component {
   state = { failed: false }
 
@@ -8,13 +18,6 @@ export default class ErrorBoundary extends Component {
   }
 
   render() {
-    if (!this.state.failed) return this.props.children
-    return (
-      <div role="alert">
-        <h1>Something went wrong</h1>
-        <p>This page could not be shown.</p>
-        <button type="button" className="button" onClick={() => window.location.reload()}>Reload</button>
-      </div>
-    )
+    return this.state.failed ? <ErrorMessage /> : this.props.children
   }
 }

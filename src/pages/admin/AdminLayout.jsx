@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router'
 import { permissions, useAuth } from '../../auth.jsx'
 import { auth } from '../../firebase.js'
+import { confirmLeave, useUnsavedWarning } from './unsaved.js'
 
 export default function AdminLayout() {
   const { loading, user, isOwner, can, error, signIn, signOut } = useAuth()
   const [signInError, setSignInError] = useState('')
+  useUnsavedWarning()
 
   if (!auth) return <p>Firebase is not configured.</p>
   if (loading) return <p className="muted">Loading…</p>
@@ -35,7 +37,7 @@ export default function AdminLayout() {
     <>
       <p className="muted">
         Signed in as {user.email}{' '}
-        <button type="button" onClick={signOut}>Sign out</button>
+        <button type="button" onClick={() => confirmLeave() && signOut()}>Sign out</button>
       </p>
       {error && <p role="alert">Could not check your access: {error}</p>}
       {!allowed && !error && <p role="alert">This account does not have access.</p>}
