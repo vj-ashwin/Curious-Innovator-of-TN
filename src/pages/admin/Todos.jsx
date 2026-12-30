@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from '../../components/Icon.jsx'
 import { byDue, dateKey, SyncStatus, useShared } from '../../shared.jsx'
 
 function TodoForm({ todo, onSave, onCancel }) {
@@ -16,8 +17,8 @@ function TodoForm({ todo, onSave, onCancel }) {
         <label>To-do<input name="title" defaultValue={todo?.title} required /></label>
         <label>Due date (optional)<input name="due" type="date" defaultValue={todo?.due} /></label>
         <div className="actions">
-          <button type="submit" className="button">{todo ? 'Save' : 'Add'}</button>
-          {todo && <button type="button" onClick={onCancel}>Cancel</button>}
+          <button type="submit" className="button"><Icon name={todo ? 'save' : 'add'} />{todo ? 'Save' : 'Add'}</button>
+          {todo && <button type="button" onClick={onCancel}><Icon name="close" />Cancel</button>}
         </div>
       </fieldset>
     </form>
@@ -54,8 +55,9 @@ export function TodoList({ todos, list }) {
             </p>
           )}
           <div className="actions">
-            <button type="button" disabled={list.some((item) => item.id === editing)} onClick={() => setEditing(todo.id)}>Edit</button>
+            <button type="button" disabled={list.some((item) => item.id === editing)} onClick={() => setEditing(todo.id)}><Icon name="edit" />Edit</button>
             <button type="button" className="danger" onClick={() => window.confirm(`Delete "${todo.title}"?`) && todos.remove(todo.id)}>
+              <Icon name="delete" />
               Delete
             </button>
           </div>

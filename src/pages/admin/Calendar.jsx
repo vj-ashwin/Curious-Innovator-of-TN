@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from '../../components/Icon.jsx'
 import { byTime, dateKey, SyncStatus, useShared } from '../../shared.jsx'
 import { googleCalendarUrl } from './google-calendar.js'
 
@@ -24,8 +25,8 @@ function EventForm({ event: saved, date, onSave, onCancel }) {
         <label>Time (optional)<input name="time" type="time" defaultValue={saved?.time} /></label>
         <label>Details<textarea name="details" rows={3} defaultValue={saved?.details} /></label>
         <div className="actions">
-          <button type="submit" className="button">{saved ? 'Save' : 'Add event'}</button>
-          {saved && <button type="button" onClick={onCancel}>Cancel</button>}
+          <button type="submit" className="button"><Icon name={saved ? 'save' : 'add'} />{saved ? 'Save' : 'Add event'}</button>
+          {saved && <button type="button" onClick={onCancel}><Icon name="close" />Cancel</button>}
         </div>
       </fieldset>
     </form>
@@ -51,9 +52,10 @@ export function EventList({ events, list }) {
           <strong>{event.time && `${event.time} · `}{event.title}</strong>
           {event.details && <p className="message">{event.details}</p>}
           <div className="actions">
-            <a href={googleCalendarUrl(event)} target="_blank" rel="noreferrer">Add to Google Calendar</a>
-            <button type="button" disabled={list.some((item) => item.id === editing)} onClick={() => setEditing(event.id)}>Edit</button>
+            <a href={googleCalendarUrl(event)} target="_blank" rel="noreferrer"><Icon name="addevent" />Add to Google Calendar</a>
+            <button type="button" disabled={list.some((item) => item.id === editing)} onClick={() => setEditing(event.id)}><Icon name="edit" />Edit</button>
             <button type="button" className="danger" onClick={() => window.confirm(`Delete "${event.title}"?`) && events.remove(event.id)}>
+              <Icon name="delete" />
               Delete
             </button>
           </div>
@@ -84,9 +86,9 @@ export default function Calendar() {
       <h1>Calendar</h1>
       <SyncStatus {...events} />
       <div className="month">
-        <button type="button" onClick={() => move(-1)} aria-label="Previous month">‹</button>
+        <button type="button" onClick={() => move(-1)} aria-label="Previous month"><Icon name="previous" /></button>
         <strong>{new Date(year, month - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</strong>
-        <button type="button" onClick={() => move(1)} aria-label="Next month">›</button>
+        <button type="button" onClick={() => move(1)} aria-label="Next month"><Icon name="next" /></button>
       </div>
       <div className="days">
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
@@ -116,7 +118,7 @@ export default function Calendar() {
       ))}
       {dayEvents.length + dayTodos.length === 0 && <p className="muted">Nothing on this day.</p>}
       <details className="card">
-        <summary>Add an event</summary>
+        <summary><Icon name="add" />Add an event</summary>
         <EventForm date={selected} onSave={(data) => events.add({ ...data, createdAt: Date.now() })} />
       </details>
     </>

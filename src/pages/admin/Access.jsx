@@ -1,5 +1,6 @@
 import { collection, deleteDoc, doc, getDocs, setDoc } from 'firebase/firestore'
 import { useCallback, useEffect, useState } from 'react'
+import Icon from '../../components/Icon.jsx'
 import { permissions, useAuth } from '../../auth.jsx'
 import { db } from '../../firebase.js'
 
@@ -86,6 +87,7 @@ export default function Access() {
                 if (window.confirm(`Remove ${email}?`)) save(() => deleteDoc(doc(db, 'users', email)))
               }}
             >
+              <Icon name="delete" />
               Remove
             </button>
           </div>
@@ -97,7 +99,7 @@ export default function Access() {
           <label>Google account email<input name="email" type="email" required /></label>
           <Checkboxes />
           <div className="actions">
-            <button type="submit" className="button">Add</button>
+            <button type="submit" className="button"><Icon name="add" />Add</button>
           </div>
         </fieldset>
       </form>

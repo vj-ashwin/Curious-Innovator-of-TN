@@ -1,5 +1,6 @@
 import { deleteDoc, doc, setDoc } from 'firebase/firestore'
 import { useState } from 'react'
+import Icon from '../../components/Icon.jsx'
 import { useAuth } from '../../auth.jsx'
 import { publishStarterContent, useContent } from '../../content-context.jsx'
 import { db } from '../../firebase.js'
@@ -82,7 +83,7 @@ function SiteForm() {
           <input type="checkbox" name="showBackground" defaultChecked={site.showBackground} />
           Show background images
         </label>
-        <button type="submit" className="button">Save page text</button>
+        <button type="submit" className="button"><Icon name="save" />Save page text</button>
       </fieldset>
       <p role="status">{status}</p>
     </form>
@@ -145,8 +146,8 @@ function ProjectForm({ project }) {
           Feature on Home (the first 3 are shown)
         </label>
         <div className="actions">
-          <button type="submit" className="button">{project ? 'Save project' : 'Add project'}</button>
-          {project && <button type="button" className="danger" onClick={remove}>Delete</button>}
+          <button type="submit" className="button"><Icon name={project ? 'save' : 'add'} />{project ? 'Save project' : 'Add project'}</button>
+          {project && <button type="button" className="danger" onClick={remove}><Icon name="delete" />Delete</button>}
         </div>
       </fieldset>
       <p role="status">{status}</p>
@@ -189,6 +190,7 @@ export default function Content() {
             })
           }
         >
+          <Icon name="edit" />
           Start editing
         </button>
         <p role="status">{status}</p>
@@ -214,13 +216,13 @@ export default function Content() {
       <h2>Projects</h2>
       {projects.map((project) => (
         <details key={project.id} className="card">
-          <summary>{project.title}</summary>
+          <summary><Icon name="projects" />{project.title}</summary>
           <ProjectForm project={project} />
           <Photos on={project.id} />
         </details>
       ))}
       <details className="card">
-        <summary>Add a project</summary>
+        <summary><Icon name="add" />Add a project</summary>
         <ProjectForm />
       </details>
     </>

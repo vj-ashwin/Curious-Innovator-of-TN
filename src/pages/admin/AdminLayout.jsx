@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
+import Icon from '../../components/Icon.jsx'
 import { isAdmin, useAuth } from '../../auth.jsx'
 import { auth } from '../../firebase.js'
 import { useUnsavedWarning } from './unsaved.js'
@@ -34,6 +35,7 @@ export default function AdminLayout() {
             signIn().catch((reason) => setSignInError(reason.message))
           }}
         >
+          <Icon name="signin" />
           Sign in with Google
         </button>
         {signInError && <p role="alert">{signInError}</p>}
@@ -55,20 +57,20 @@ export default function AdminLayout() {
       {allowed && (
         <>
           <nav aria-label="Admin" className="menu" ref={menu}>
-            <NavLink to="/admin" end>Today</NavLink>
-            {can('content') && <NavLink to="/admin/content">Content</NavLink>}
-            {can('apps') && <NavLink to="/admin/apps">Apps</NavLink>}
-            {can('inbox') && <NavLink to="/admin/inbox">Inbox</NavLink>}
+            <NavLink to="/admin" end><Icon name="today" />Today</NavLink>
+            {can('content') && <NavLink to="/admin/content"><Icon name="content" />Content</NavLink>}
+            {can('apps') && <NavLink to="/admin/apps"><Icon name="apps" />Apps</NavLink>}
+            {can('inbox') && <NavLink to="/admin/inbox"><Icon name="inbox" />Inbox</NavLink>}
             {can('private') && (
               <>
-                <NavLink to="/admin/notes">Notes</NavLink>
-                <NavLink to="/admin/codes">Codes</NavLink>
-                <NavLink to="/admin/todos">To-dos</NavLink>
-                <NavLink to="/admin/calendar">Calendar</NavLink>
+                <NavLink to="/admin/notes"><Icon name="notes" />Notes</NavLink>
+                <NavLink to="/admin/codes"><Icon name="key" />Codes</NavLink>
+                <NavLink to="/admin/todos"><Icon name="todos" />To-dos</NavLink>
+                <NavLink to="/admin/calendar"><Icon name="calendar" />Calendar</NavLink>
               </>
             )}
-            <NavLink to="/admin/signins">Sign-ins</NavLink>
-            {isOwner && <NavLink to="/admin/access">Access</NavLink>}
+            <NavLink to="/admin/signins"><Icon name="history" />Sign-ins</NavLink>
+            {isOwner && <NavLink to="/admin/access"><Icon name="people" />Access</NavLink>}
           </nav>
           <Outlet />
         </>

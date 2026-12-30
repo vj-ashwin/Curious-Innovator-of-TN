@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from '../../components/Icon.jsx'
 import { addPhoto, removePhoto, replacePhoto, rotatePhoto, setCaption, swapPhotos, usePhotos } from '../../photos.js'
 
 const accept = 'image/jpeg,image/png,image/webp,image/gif'
@@ -60,17 +61,19 @@ export default function Photos({ on }) {
             <img src={photo.data} alt={photo.caption || photo.alt} />
             <form onSubmit={(event) => saveCaption(photo, event)}>
               <label>Caption<input name="caption" maxLength={200} defaultValue={photo.caption} /></label>
-              <button type="submit">Save caption</button>
+              <button type="submit"><Icon name="save" />Save caption</button>
             </form>
             <div className="actions">
               <button type="button" disabled={index === 0} onClick={() => run(() => swapPhotos(photo, photos[index - 1]))}>
+                <Icon name="left" />
                 Move earlier
               </button>
               <button type="button" disabled={index === photos.length - 1} onClick={() => run(() => swapPhotos(photo, photos[index + 1]))}>
+                <Icon name="right" />
                 Move later
               </button>
-              <button type="button" onClick={() => run(() => rotatePhoto(photo))}>Rotate</button>
-              <button type="button" className="danger" onClick={() => remove(photo)}>Remove</button>
+              <button type="button" onClick={() => run(() => rotatePhoto(photo))}><Icon name="rotate" />Rotate</button>
+              <button type="button" className="danger" onClick={() => remove(photo)}><Icon name="delete" />Remove</button>
             </div>
             <label>Replace photo<input type="file" accept={accept} onChange={(event) => replace(photo, event)} /></label>
           </fieldset>

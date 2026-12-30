@@ -1,5 +1,6 @@
 import { collection, deleteDoc, doc, getDocs, limit, orderBy, query, updateDoc } from 'firebase/firestore'
 import { useCallback, useEffect, useState } from 'react'
+import Icon from '../../components/Icon.jsx'
 import { useAuth } from '../../auth.jsx'
 import { db } from '../../firebase.js'
 
@@ -37,7 +38,7 @@ export default function Inbox() {
   return (
     <>
       <h1>Inbox</h1>
-      <button type="button" disabled={busy} onClick={() => run(async () => {})}>Refresh</button>
+      <button type="button" disabled={busy} onClick={() => run(async () => {})}><Icon name="refresh" />Refresh</button>
       <p role="status">{status}</p>
       {!comments && !status && <p className="muted">Loading…</p>}
       {comments?.length === 0 && <p className="muted">No comments yet.</p>}
@@ -56,6 +57,7 @@ export default function Inbox() {
                 run(() => updateDoc(doc(db, 'comments', comment.id), { status: comment.status === 'new' ? 'read' : 'new' }))
               }
             >
+              <Icon name={comment.status === 'new' ? 'read' : 'mail'} />
               {comment.status === 'new' ? 'Mark as read' : 'Mark as new'}
             </button>
             <button
@@ -66,6 +68,7 @@ export default function Inbox() {
                 if (window.confirm('Delete this comment?')) run(() => deleteDoc(doc(db, 'comments', comment.id)))
               }}
             >
+              <Icon name="delete" />
               Delete
             </button>
           </div>

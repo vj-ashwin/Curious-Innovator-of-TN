@@ -1,3 +1,4 @@
+import Icon from '../components/Icon.jsx'
 import { useContent } from '../content-context.jsx'
 
 export default function Downloads() {
@@ -10,9 +11,13 @@ export default function Downloads() {
         {apps.map((app) => (
           <article key={app.id} className="card">
             <h2>{app.name}</h2>
-            <p className="muted">{app.platform} · Version {app.version} · {app.size}</p>
+            <p className="muted">
+              {app.platform === 'Android' && <Icon name="android" />}
+              {app.platform === 'Windows' && <Icon name="windows" />}
+              {app.platform} · Version {app.version} · {app.size}
+            </p>
             {app.checksum && <p className="checksum">SHA-256: {app.checksum}</p>}
-            <a href={app.url} className="button">Download</a>
+            <a href={app.url} className="button"><Icon name="download" />Download</a>
           </article>
         ))}
       </div>

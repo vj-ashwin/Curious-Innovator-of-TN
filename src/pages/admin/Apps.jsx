@@ -1,5 +1,6 @@
 import { addDoc, collection, deleteDoc, doc } from 'firebase/firestore'
 import { useState } from 'react'
+import Icon from '../../components/Icon.jsx'
 import { useAuth } from '../../auth.jsx'
 import { useContent } from '../../content-context.jsx'
 import { db } from '../../firebase.js'
@@ -59,7 +60,7 @@ export default function Apps() {
           <label>App name<input name="name" required /></label>
           <label>Version<input name="version" required /></label>
           <label>File link<input name="link" type="url" required /></label>
-          <button type="submit" className="button">Publish</button>
+          <button type="submit" className="button"><Icon name="upload" />Publish</button>
         </fieldset>
       </form>
       <p role="status">{status}</p>
@@ -69,7 +70,7 @@ export default function Apps() {
         <article key={app.id} className="card stack">
           <h3>{app.name} {app.version}</h3>
           <p className="muted">{app.platform} · {app.size}</p>
-          <button type="button" className="danger" disabled={busy} onClick={() => remove(app)}>Remove</button>
+          <button type="button" className="danger" disabled={busy} onClick={() => remove(app)}><Icon name="delete" />Remove</button>
         </article>
       ))}
     </>

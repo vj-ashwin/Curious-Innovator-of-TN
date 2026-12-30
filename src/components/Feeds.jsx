@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Icon from './Icon.jsx'
 import { loadVideos, videoId } from '../youtube.js'
 
 const loaded = new Map()
@@ -39,11 +40,11 @@ export function GitHubFeed({ user }) {
 
   return (
     <>
-      <h2>Latest repositories</h2>
+      <h2><Icon name="github" />Latest repositories</h2>
       <div className="grid">
         {result.repos.map((repo) => (
           <a key={repo.id} href={repo.html_url} target="_blank" rel="noreferrer" className="card">
-            <strong>{repo.name}</strong>
+            <strong><Icon name="github" />{repo.name}</strong>
             {repo.description && <p>{repo.description}</p>}
             <p className="muted">
               {[repo.language, `Updated ${new Date(repo.pushed_at).toLocaleDateString()}`].filter(Boolean).join(' · ')}
@@ -58,7 +59,7 @@ export function GitHubFeed({ user }) {
 function VideoCards({ videos }) {
   return (
     <>
-      <h2>Popular videos</h2>
+      <h2><Icon name="youtube" />Popular videos</h2>
       <div className="grid videos">
         {videos.map((video) => (
           <a key={video.id} href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer" className="card">
@@ -95,7 +96,7 @@ export function YouTubeFeed({ channel: channelId, links }) {
 
   return (
     <>
-      <h2>Latest videos</h2>
+      <h2><Icon name="youtube" />Latest videos</h2>
       {/* A channel's uploads playlist has the channel ID with UU in place of UC. */}
       <iframe
         className="video"

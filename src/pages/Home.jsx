@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import Icon from '../components/Icon.jsx'
 import portrait from '../assets/portrait.webp'
 import { GitHubFeed, YouTubeFeed } from '../components/Feeds.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
@@ -20,15 +21,15 @@ export default function Home() {
           <h1>{site.name}</h1>
           <p>{site.summary}</p>
           <div className="actions">
-            <Link to="/projects" className="button">See my projects</Link>
-            <Link to="/downloads" className="pill">Get my apps</Link>
-            <Link to="/contact" className="pill">Say hello</Link>
+            <Link to="/projects" className="button"><Icon name="projects" />See my projects</Link>
+            <Link to="/downloads" className="pill"><Icon name="download" />Get my apps</Link>
+            <Link to="/contact" className="pill"><Icon name="send" />Say hello</Link>
           </div>
         </div>
       </section>
       {featured.length > 0 && (
         <>
-          <h2>Featured projects</h2>
+          <h2><Icon name="star" />Featured projects</h2>
           <div className="grid wide">
             {featured.map((project) => <ProjectCard key={project.id} project={project} />)}
           </div>
@@ -41,7 +42,7 @@ export default function Home() {
           <YouTubeFeed channel={site.youtubeChannel} links={site.videos} />
         </>
       )}
-      <h2>Find me online</h2>
+      <h2><Icon name="globe" />Find me online</h2>
       <SocialLinks />
     </>
   )

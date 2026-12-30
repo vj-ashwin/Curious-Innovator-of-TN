@@ -165,6 +165,11 @@ Admins need the master password, as well as `private` permission, to read the co
   - Home leads with a photo, introduction, main buttons and up to 3 featured projects. Admins can change all of them.
   - Project cards with large pictures, tags as labels and link buttons.
   - Pages open at once with saved or built-in text; the comment form no longer gets stuck; one-row admin menu on phones; red Delete buttons; spaced cards; "About" and "Contact".
+- [x] **8B. Icons and videos**:
+  - **Videos:** Home showed one video player instead of the 4 most viewed, because YouTube refused the key. Fixed 30 December 2026 in Google Cloud: each allowed website had been saved with `- ` in front of it, so none matched.
+  - **Social buttons:** add icons to GitHub, LinkedIn, YouTube, Instagram, Facebook and X on Home and Contact. The icon is chosen from the link's address, so links that admins add or change get the right one, with a general link icon for other sites.
+  - **More icons:** main menu, About and Contact bar, Home buttons, repository cards, project links, Downloads (Android and Windows), and the admin menu and buttons.
+  - Keep the text next to each icon, hide icons from screen readers, and serve them from this site so the security headers stay unchanged. Check light and dark mode and 320 px phones.
 
 ## 10. Done when
 - A signed-out visitor can browse, download and comment, but cannot read the inbox or private data.
@@ -193,6 +198,7 @@ Admins need the master password, as well as `private` permission, to read the co
 - **Phase 8** (completed 29 December 2026): section 12. It also covers U6 in part: Home now leads with the site name and has a background.
 - **Phase 8A** (completed 29 December 2026): U3, U4, U5, U6, U7, L2 and L4. For U4, pages no longer wait for the database; the admin code is still sent to every visitor, because it is small next to Firebase itself.
 - **Still open:** S1 (App Check), S8, S10 and U8 (planned with phase 9).
+- **Phase 8B** (completed 30 December 2026): icons, and the YouTube key's website list corrected in Google Cloud. The 4 most viewed videos now appear on the live site.
 - **Remaining limits:** someone with `private` can still delete codes or replace the vault record, so download a backup regularly. The rules check that lists are lists, but not each item inside them.
 
 ### Fix first

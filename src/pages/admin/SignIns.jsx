@@ -1,5 +1,6 @@
 import { collection, getDocs, limit, orderBy, query, writeBatch } from 'firebase/firestore'
 import { useCallback, useEffect, useState } from 'react'
+import Icon from '../../components/Icon.jsx'
 import { useAuth } from '../../auth.jsx'
 import { db } from '../../firebase.js'
 
@@ -54,7 +55,7 @@ export default function SignIns() {
         })}
       </ul>
       {isOwner && entries?.length > 0 && (
-        <button type="button" className="danger" disabled={busy} onClick={clear}>Delete these entries</button>
+        <button type="button" className="danger" disabled={busy} onClick={clear}><Icon name="delete" />Delete these entries</button>
       )}
     </>
   )

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from '../../components/Icon.jsx'
 import { SyncStatus, useShared } from '../../shared.jsx'
 
 function NoteForm({ note, onSave, onCancel }) {
@@ -16,8 +17,8 @@ function NoteForm({ note, onSave, onCancel }) {
         <label>Title<input name="title" defaultValue={note?.title} required /></label>
         <label>Note<textarea name="body" rows={6} defaultValue={note?.body} /></label>
         <div className="actions">
-          <button type="submit" className="button">{note ? 'Save' : 'Add note'}</button>
-          {note && <button type="button" onClick={onCancel}>Cancel</button>}
+          <button type="submit" className="button"><Icon name={note ? 'save' : 'add'} />{note ? 'Save' : 'Add note'}</button>
+          {note && <button type="button" onClick={onCancel}><Icon name="close" />Cancel</button>}
         </div>
       </fieldset>
     </form>
@@ -33,7 +34,7 @@ export default function Notes() {
       <h1>Notes</h1>
       <SyncStatus {...notes} />
       <details className="card">
-        <summary>New note</summary>
+        <summary><Icon name="add" />New note</summary>
         <NoteForm onSave={notes.add} />
       </details>
       {notes.items?.toSorted((a, b) => b.updatedAt - a.updatedAt).map((note) => (
@@ -52,8 +53,9 @@ export default function Notes() {
               <h2>{note.title}</h2>
               <p className="message">{note.body}</p>
               <div className="actions">
-                <button type="button" disabled={notes.items.some((item) => item.id === editing)} onClick={() => setEditing(note.id)}>Edit</button>
+                <button type="button" disabled={notes.items.some((item) => item.id === editing)} onClick={() => setEditing(note.id)}><Icon name="edit" />Edit</button>
                 <button type="button" className="danger" onClick={() => window.confirm(`Delete "${note.title}"?`) && notes.remove(note.id)}>
+                  <Icon name="delete" />
                   Delete
                 </button>
               </div>

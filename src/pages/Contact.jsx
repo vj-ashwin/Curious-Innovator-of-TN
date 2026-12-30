@@ -1,5 +1,6 @@
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import { useState } from 'react'
+import Icon from '../components/Icon.jsx'
 import SocialLinks from '../components/SocialLinks.jsx'
 import { db } from '../firebase.js'
 
@@ -60,7 +61,7 @@ export default function Contact() {
             <textarea name="message" maxLength={1000} rows={5} required />
           </label>
           <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <button type="submit" className="button">Send</button>
+          <button type="submit" className="button"><Icon name="send" />Send</button>
         </fieldset>
       </form>
       <p role="status">{status}</p>

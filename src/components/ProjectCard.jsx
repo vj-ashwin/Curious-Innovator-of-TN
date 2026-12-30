@@ -1,3 +1,4 @@
+import Icon, { siteIcon } from './Icon.jsx'
 import { usePhotos } from '../photos.js'
 import Gallery from './Gallery.jsx'
 
@@ -23,7 +24,10 @@ export default function ProjectCard({ project }) {
       {project.links.length > 0 && (
         <div className="actions">
           {project.links.map((link) => (
-            <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="pill">{link.label}</a>
+            <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="pill">
+              <Icon name={siteIcon(link.url, 'external')} />
+              {link.label}
+            </a>
           ))}
         </div>
       )}

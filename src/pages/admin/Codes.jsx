@@ -1,5 +1,6 @@
 import { doc, getDocFromServer, getDocsFromServer, onSnapshot, runTransaction, writeBatch } from 'firebase/firestore'
 import { useEffect, useEffectEvent, useState } from 'react'
+import Icon from '../../components/Icon.jsx'
 import { db } from '../../firebase.js'
 import { dateKey, sharedCollection, SyncStatus, useShared } from '../../shared.jsx'
 import { createVault, decrypt, encrypt, MIN_LENGTH, openVault, passwordProblem } from '../../vault.js'
@@ -93,7 +94,7 @@ function PasswordForm({ label, repeat, onSubmit }) {
       <fieldset disabled={busy}>
         <label>{repeat ? 'New master password' : 'Master password'}<input name="password" type="password" required /></label>
         {repeat && <label>Repeat it<input name="repeat" type="password" required /></label>}
-        <button type="submit" className="button">{label}</button>
+        <button type="submit" className="button"><Icon name="key" />{label}</button>
       </fieldset>
       <p role="status">{status}</p>
     </form>
@@ -115,8 +116,8 @@ function CodeForm({ code, onSave, onCancel }) {
         <label>Name<input name="title" defaultValue={code?.title} autoComplete="off" required /></label>
         <label>Code<textarea name="secret" rows={3} defaultValue={code?.secret} spellCheck={false} required /></label>
         <div className="actions">
-          <button type="submit" className="button">{code ? 'Save' : 'Add code'}</button>
-          {code && <button type="button" onClick={onCancel}>Cancel</button>}
+          <button type="submit" className="button"><Icon name={code ? 'save' : 'add'} />{code ? 'Save' : 'Add code'}</button>
+          {code && <button type="button" onClick={onCancel}><Icon name="close" />Cancel</button>}
         </div>
       </fieldset>
     </form>
@@ -156,7 +157,7 @@ function Code({ code, onSave, onRemove }) {
       <div className="actions">
         {!code.broken && (
           <>
-            <button type="button" onClick={() => setShown(!shown)}>{shown ? 'Hide' : 'Show'}</button>
+            <button type="button" onClick={() => setShown(!shown)}><Icon name={shown ? 'hide' : 'show'} />{shown ? 'Hide' : 'Show'}</button>
             <button
               type="button"
               onClick={() =>
@@ -166,12 +167,13 @@ function Code({ code, onSave, onRemove }) {
                 )
               }
             >
+              <Icon name="copy" />
               Copy
             </button>
-            <button type="button" onClick={() => setEditing(true)}>Edit</button>
+            <button type="button" onClick={() => setEditing(true)}><Icon name="edit" />Edit</button>
           </>
         )}
-        <button type="button" className="danger" onClick={() => window.confirm(`Delete "${code.title}"?`) && onRemove()}>Delete</button>
+        <button type="button" className="danger" onClick={() => window.confirm(`Delete "${code.title}"?`) && onRemove()}><Icon name="delete" />Delete</button>
       </div>
       <p role="status">{copied}</p>
     </article>
@@ -183,7 +185,7 @@ function Backup({ onDownload }) {
 
   return (
     <details className="card">
-      <summary>Download a backup</summary>
+      <summary><Icon name="download" />Download a backup</summary>
       <p className="muted">
         The file stays encrypted and opens only with the current master password. Download a new one after adding codes
         or changing the password. Needs an internet connection.
@@ -192,6 +194,7 @@ function Backup({ onDownload }) {
         type="button"
         onClick={() => onDownload().then(() => setStatus('Downloaded.'), (error) => setStatus(error.message))}
       >
+        <Icon name="download" />
         Download backup
       </button>
       <p role="status">{status}</p>
@@ -221,13 +224,13 @@ function Restore({ onRestore }) {
 
   return (
     <details className="card">
-      <summary>Restore a backup</summary>
+      <summary><Icon name="restore" />Restore a backup</summary>
       <p className="muted">Brings back missing codes. Codes that can already be opened are not changed.</p>
       <form onSubmit={submit}>
         <fieldset disabled={busy}>
           <label>Backup file<input name="file" type="file" accept="application/json,.json" required /></label>
           <label>Master password of the backup<input name="password" type="password" required /></label>
-          <button type="submit" className="button">Restore</button>
+          <button type="submit" className="button"><Icon name="restore" />Restore</button>
         </fieldset>
         <p role="status">{status}</p>
       </form>
@@ -258,10 +261,10 @@ function Unlocked({ vaultKey, onChangePassword, onDownload, onLock }) {
 
   return (
     <>
-      <button type="button" onClick={onLock}>Lock</button>
+      <button type="button" onClick={onLock}><Icon name="lock" />Lock</button>
       <SyncStatus {...stored} />
       <details className="card">
-        <summary>New code</summary>
+        <summary><Icon name="add" />New code</summary>
         <CodeForm onSave={async (value) => void stored.add(await encrypt(vaultKey, value))} />
       </details>
       {codes.map((code) => (
@@ -274,7 +277,7 @@ function Unlocked({ vaultKey, onChangePassword, onDownload, onLock }) {
       ))}
       <Backup onDownload={onDownload} />
       <details className="card">
-        <summary>Change master password</summary>
+        <summary><Icon name="key" />Change master password</summary>
         <p className="muted">Needs an internet connection. Tell the other admins the new password yourself.</p>
         <PasswordForm repeat label="Change password" onSubmit={onChangePassword} />
       </details>
