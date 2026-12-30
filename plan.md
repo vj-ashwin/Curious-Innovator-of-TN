@@ -170,6 +170,7 @@ Admins need the master password, as well as `private` permission, to read the co
   - **Social buttons:** add icons to GitHub, LinkedIn, YouTube, Instagram, Facebook and X on Home and Contact. The icon is chosen from the link's address, so links that admins add or change get the right one, with a general link icon for other sites.
   - **More icons:** main menu, About and Contact bar, Home buttons, repository cards, project links, Downloads (Android and Windows), and the admin menu and buttons.
   - Keep the text next to each icon, hide icons from screen readers, and serve them from this site so the security headers stay unchanged. Check light and dark mode and 320 px phones.
+- [x] **9. Google Search:** see section 13.
 
 ## 10. Done when
 - A signed-out visitor can browse, download and comment, but cannot read the inbox or private data.
@@ -197,7 +198,8 @@ Admins need the master password, as well as `private` permission, to read the co
 - **Phase 7B** (completed 29 December 2026): S5, U1, U2, L1 and L3. The headers take effect after the next deploy.
 - **Phase 8** (completed 29 December 2026): section 12. It also covers U6 in part: Home now leads with the site name and has a background.
 - **Phase 8A** (completed 29 December 2026): U3, U4, U5, U6, U7, L2 and L4. For U4, pages no longer wait for the database; the admin code is still sent to every visitor, because it is small next to Firebase itself.
-- **Still open:** S1 (App Check), S8, S10 and U8 (planned with phase 9).
+- **Phase 9** (completed 30 December 2026): U8 and the code part of section 13. Search Console steps come after deploying. Previews of shared links use the built-in text, because preview sites do not run scripts; Google sees what admins save.
+- **Still open:** S1 (App Check), S8 and S10.
 - **Phase 8B** (completed 30 December 2026): icons, and the YouTube key's website list corrected in Google Cloud. The 4 most viewed videos now appear on the live site.
 - **Remaining limits:** someone with `private` can still delete codes or replace the vault record, so download a backup regularly. The rules check that lists are lists, but not each item inside them.
 
@@ -290,7 +292,7 @@ Admins need the master password, as well as `private` permission, to read the co
 
 **Admin editing:** admins can change the 4 videos and add, replace or remove the background images from the website.
 
-## 13. Google Search indexing (Phase 9, after Phase 8, planned, not built)
+## 13. Google Search indexing (Phase 9)
 
 **Goal:** Google crawls the website and it appears in Google Search.
 

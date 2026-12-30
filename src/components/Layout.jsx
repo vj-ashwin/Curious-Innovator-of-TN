@@ -3,38 +3,31 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import Icon from './Icon.jsx'
 import { isAdmin, useAuth } from '../auth.jsx'
 import { useContent } from '../content-context.jsx'
+import { pageInfo } from '../page-info.js'
 import Account from './Account.jsx'
 import Backdrop from './Backdrop.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
 
-const titles = {
-  '/home': 'Home',
-  '/projects': 'Projects',
-  '/downloads': 'Downloads',
-  '/about': 'About',
-  '/contact': 'Contact',
-  '/admin': 'Admin',
-  '/admin/content': 'Content',
-  '/admin/apps': 'Apps',
-  '/admin/inbox': 'Inbox',
-  '/admin/notes': 'Notes',
-  '/admin/codes': 'Codes',
-  '/admin/todos': 'To-dos',
-  '/admin/calendar': 'Calendar',
-  '/admin/signins': 'Sign-ins',
-  '/admin/access': 'Access',
+function describePage({ title, description, url, indexed }) {
+  document.title = title
+  const set = (selector, name, value) => document.querySelector(selector)?.setAttribute(name, value)
+  set('meta[name="description"]', 'content', description)
+  set('meta[name="robots"]', 'content', indexed ? 'index, follow' : 'noindex')
+  set('link[rel="canonical"]', 'href', url)
 }
 
 export default function Layout() {
   const { pathname } = useLocation()
-  const { site } = useContent()
+  const { site, projects } = useContent()
   const access = useAuth()
 
   useEffect(() => {
-    const title = titles[pathname.replace(/\/$/, '')]
-    document.title = title ? `${title} | ${site.name}` : site.name
+    describePage(pageInfo(pathname, site, projects))
+  }, [pathname, site, projects])
+
+  useEffect(() => {
     window.scrollTo(0, 0)
-  }, [pathname, site.name])
+  }, [pathname])
 
   return (
     <>

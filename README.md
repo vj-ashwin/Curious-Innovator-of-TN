@@ -84,6 +84,21 @@ The 4 videos are updated once a day for each visitor. To choose some yourself, a
 - **Featured projects:** tick **Feature on Home** on up to 3 projects. If none are ticked, the first 3 are shown. Publish `firestore.rules` again before saving projects.
 - **Background images** are under **Admin > Content**. Without any, the circuit design from the YouTube banner is shown.
 - **Admin > Sign-ins** lists who signed in and when, including accounts without access. Only the owner can delete entries. Publish `firestore.rules` again for this to work.
+## Google Search
+
+The build makes a page file with its own title, description and link preview for each public page, plus `sitemap.xml` and `robots.txt`. When adding a public page, add it to `src/page-info.js`. Admin pages are marked `noindex`.
+
+Google sees the text that admins save. Previews of shared links use the built-in text in `src/content.js` and the picture `public/share.jpg`.
+
+After deploying:
+
+1. In [Google Search Console](https://search.google.com/search-console), select **Add property > URL prefix** and enter `https://curious-innovator-of-tn.vercel.app`.
+2. Choose **HTML file**, download the file into `public/`, deploy, then select **Verify**. Keep the file there.
+3. Under **Sitemaps**, submit `sitemap.xml`.
+4. Under **URL Inspection**, test `/home` and `/about`, check that the page picture shows the real text, and select **Request indexing**.
+
+Google decides whether and when to list a page. It can take days or weeks.
+
 ## Deploy to Vercel
 
 Run these in this folder:
